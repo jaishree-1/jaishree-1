@@ -48,7 +48,9 @@ header{background:#11091deF;backdrop-filter:blur(14px)}
 .card:nth-child(2n){background:radial-gradient(ellipse at top left,#1a4055,transparent 75%),var(--panel)}
 .card:hover,.card:focus-within{border-color:var(--accent);box-shadow:0 16px 35px #03020a80}
 @media(hover:hover) and (pointer:fine){.card:hover{transform:perspective(800px) translateY(-5px) rotateX(3deg)}}
-.scroll-heading{transform:translateX(var(--scroll-x,0px))}
+.scroll-item{translate:var(--scroll-x,0px) 0}
+.scroll-item:focus-within{translate:0 0}
+@media(prefers-reduced-motion:reduce){.scroll-item{translate:0 0}}
 .ripple-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .water-ripple{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:1px solid #9ff8ff;box-shadow:0 0 9px #a468ffb0,inset 0 0 8px #a468ff80;animation:water-ripple 920ms ease-out both}
 .water-ripple::after{content:"";position:absolute;inset:14%;border:1px solid #d1a7ff9c;border-radius:50%}
@@ -68,7 +70,7 @@ header{background:#11091deF;backdrop-filter:blur(14px)}
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap hero-grid">
-<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line" data-glitch="Jai">Jai</span> <span class="name-line" data-glitch="Shree.">Shree.</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
+<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line" data-glitch="JAI">JAI</span> <span class="name-line" data-glitch="SHREE">SHREE</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
 <div class="actions"><a class="cta primary" href="#projects">Explore projects ↘</a><a class="cta" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a></div></div>
 <aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><div class="orbit-scene"><div class="orbit-rotor"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i></div><div class="core-emblem"><b>JS</b></div></div></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
 </div></div>
@@ -112,6 +114,7 @@ filter.addEventListener("click", (event) => {
   cards.forEach(card => { card.hidden = category !== "All" && card.dataset.category !== category; });
   const visible = cards.filter(card => !card.hidden).length;
   count.textContent = visible + (visible === 1 ? " project" : " projects");
+  queueScrollItems();
 });
 const dialog = document.querySelector("#command");
 const command = document.querySelector("[data-command]");
@@ -135,8 +138,10 @@ motion.addEventListener("click", () => {
   motion.textContent = paused ? "Resume animation" : "Pause animation";
 });
 
-const headings = [...document.querySelectorAll("section.content h2")];
-headings.forEach(heading => heading.classList.add("scroll-heading"));
+const scrollItems = [...document.querySelectorAll(
+  "section.content h2, #about .intro, #projects .filter, #projects .card, #experience .rows, #contact .actions"
+)];
+scrollItems.forEach(item => item.classList.add("scroll-item"));
 const rippleLayer = document.querySelector(".ripple-layer");
 const instrument = document.querySelector(".instrument");
 const scene = document.querySelector(".orbit-scene");
@@ -145,20 +150,24 @@ const motionEnabled = () => !prefersReducedMotion.matches && !document.body.clas
 let scrollFrame = 0;
 let lastRipple = 0;
 
-function updateScrollHeadings() {
+function updateScrollItems() {
   scrollFrame = 0;
   const enabled = motionEnabled();
   const viewport = innerHeight;
-  const range = innerWidth < 670 ? 16 : 38;
-  headings.forEach((heading, index) => {
-    const progress = Math.max(0, Math.min(1, (viewport - heading.getBoundingClientRect().top) / (viewport * .63)));
+  const range = Math.min(innerWidth * .1, 136);
+  const offsets = scrollItems.map((item, index) => {
+    if (!enabled || !item.getClientRects().length) return 0;
+    const top = item.getBoundingClientRect().top;
+    const progress = Math.max(0, Math.min(1, (viewport * .96 - top) / (viewport * .32)));
+    const eased = progress * progress * (3 - 2 * progress);
     const direction = index % 2 === 0 ? -1 : 1;
-    heading.style.setProperty("--scroll-x", (enabled ? direction * range * (1 - progress) : 0) + "px");
+    return direction * range * (1 - eased);
   });
+  scrollItems.forEach((item, index) => item.style.setProperty("--scroll-x", offsets[index] + "px"));
 }
 
-function queueScrollHeadings() {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollHeadings);
+function queueScrollItems() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollItems);
 }
 
 function resetPointerEffects() {
@@ -167,18 +176,18 @@ function resetPointerEffects() {
   rippleLayer.replaceChildren();
 }
 
-addEventListener("scroll", queueScrollHeadings, { passive: true });
-addEventListener("resize", queueScrollHeadings);
+addEventListener("scroll", queueScrollItems, { passive: true });
+addEventListener("resize", queueScrollItems);
 prefersReducedMotion.addEventListener("change", () => {
   resetPointerEffects();
-  queueScrollHeadings();
+  queueScrollItems();
 });
 pointerMode.addEventListener("change", resetPointerEffects);
 motion.addEventListener("click", () => {
   resetPointerEffects();
-  queueScrollHeadings();
+  queueScrollItems();
 });
-updateScrollHeadings();
+updateScrollItems();
 
 instrument.addEventListener("pointermove", event => {
   if (!motionEnabled() || !pointerMode.matches || event.pointerType === "touch") return;
