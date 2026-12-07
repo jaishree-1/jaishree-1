@@ -121,6 +121,10 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 .paused .fx-stage{display:none}
 .paused main h2,.paused .card h3{animation:none}
 @media(prefers-reduced-motion:reduce){.fx-stage{display:none}main h2,.card h3{animation:none}.hero .name-line::before,.hero .name-line::after{animation:none}}
+
+.energy-bolt{position:absolute;left:0;top:0;width:20px;height:3px;pointer-events:none;border-radius:90%;background:linear-gradient(90deg,transparent,var(--bolt-color) 60%,#fff);box-shadow:2px 0 5px var(--bolt-color);transform-origin:100% 50%}
+.patrol.shielded::after{content:"";position:absolute;inset:16% 8%;border:1px solid #a8f5ff;border-radius:50%;box-shadow:inset 0 0 9px #81cbdc80;animation:shield-ring .4s ease-out both;pointer-events:none}
+@keyframes shield-ring{from{opacity:.95;scale:.64}to{opacity:0;scale:1.1}}
 </style>
 </head>
 <body id="top">
@@ -396,6 +400,65 @@ function resizePatrol(){
   }
 }
 const mouse={x:-9999,y:-9999};
+
+const stage=document.querySelector(".fx-stage");
+const pulses=[];
+let nextEncounter=0;
+
+function launchPulse(source,target,now,counter=false){
+  const bolt=document.createElement("i");
+  bolt.className="energy-bolt";
+  bolt.style.setProperty("--bolt-color",counter?"#ffab8e":"#86eafa");
+  stage.prepend(bolt);
+  pulses.push({bolt,source,target,counter,start:now,x:source.x+source.size*.5,y:source.y+source.size*.5});
+}
+
+function relocate(p,now){
+  const [w,h]=bounds(p);
+  const radius=Math.min(250,Math.max(w,h)*.38);
+  let bestDistance=-1;
+  for(let i=0;i<12;i++){
+    const ax=.03+Math.random()*.94,ay=.04+Math.random()*.92;
+    const dist=Math.min(Math.hypot(ax*w-p.x,ay*h-p.y),Math.hypot(ax*w+p.size/2-mouse.x,ay*h+p.size/2-mouse.y));
+    if(dist>bestDistance){p.ax=ax;p.ay=ay;bestDistance=dist;}
+    if(dist>=radius)break;
+  }
+  p.fleeUntil=now+1250;p.active=p.fleeUntil;p.rest=0;
+}
+
+function advancePulses(now){
+  for(let i=pulses.length-1;i>=0;i--){
+    const shot=pulses[i],target=shot.target;
+    const dx=target.x+target.size*.5-shot.x,dy=target.y+target.size*.5-shot.y;
+    const progress=Math.min(1,(now-shot.start)/360);
+    const x=shot.x+dx*progress,y=shot.y+dy*progress;
+    shot.bolt.style.transform="translate("+ (x-20)+"px,"+(y-1.5)+"px) rotate("+Math.atan2(dy,dx)+"rad)";
+    if(progress<1)continue;
+    shot.bolt.remove();pulses.splice(i,1);
+    target.host.classList.add("shielded");target.shieldUntil=now+420;
+    if(!shot.counter && target.held===null){
+      launchPulse(target,shot.source,now,true);
+      target.active=now+650;
+    }
+    if(!shot.counter && shot.source.held===null)relocate(shot.source,now);
+  }
+}
+
+function encounter(e){
+  if(e.pointerType==="touch"||e.buttons||document.hidden||!motionEnabled()||dialog.open)return;
+  const now=performance.now();
+  if(now<nextEncounter||pilots.some(p=>p.held!==null))return;
+  const dist=p=>Math.hypot(mouse.x-p.x-p.size/2,mouse.y-p.y-p.size/2);
+  const source=pilots.filter(p=>dist(p)<p.size*.85 && !(p.rest>now)).sort((a,b)=>dist(a)-dist(b))[0];
+  if(!source)return;
+  const targets=pilots.filter(p=>p!==source);
+  const gap=p=>Math.hypot(source.x-p.x,source.y-p.y);
+  targets.sort((a,b)=>gap(a)-gap(b));
+  nextEncounter=now+1550;
+  launchPulse(source,targets[0],now);
+  source.active=now+750;
+}
+
 for(const p of pilots){
   const canvas=p.host.querySelector("canvas");
   if(!canvas)continue;
@@ -418,7 +481,7 @@ for(const p of pilots){
   }
   for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,release);
 }
-addEventListener("pointermove",e=>{if(e.pointerType!=="touch"){mouse.x=e.clientX;mouse.y=e.clientY;}},{passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType!=="touch"){mouse.x=e.clientX;mouse.y=e.clientY;encounter(e);}},{passive:true});
 document.addEventListener("pointerout",e=>{if(!e.relatedTarget)mouse.x=mouse.y=-9999;});
 function steer(p,t,dt,now){
   const [w,h]=bounds(p),ground=p.kind==="walker"||p.kind==="rover";
@@ -435,8 +498,9 @@ function steer(p,t,dt,now){
     ty+=kick*(Math.abs(dy)<1?-1:dy/(distance||1));
     p.active=now+350;
   }
-  p.vx+=(clampValue(tx,0,w)-p.x)*10*dt;
-  p.vy+=(clampValue(ty,0,h)-p.y)*10*dt;
+  const spring=p.fleeUntil>now?25:10;
+  p.vx+=(clampValue(tx,0,w)-p.x)*spring*dt;
+  p.vy+=(clampValue(ty,0,h)-p.y)*spring*dt;
   const damping=Math.exp(-4.7*dt);p.vx*=damping;p.vy*=damping;
   p.x=clampValue(p.x+p.vx*dt,0,w);p.y=clampValue(p.y+p.vy*dt,0,h);
 }
@@ -444,7 +508,9 @@ let modelFrame=0,lastPaint=-100;
 function animateModels(now){
   if(now-lastPaint>=1000/36){
     const dt=Math.min(.05,(now-lastPaint)/1000);lastPaint=now;
+    advancePulses(now);
     for(const p of pilots){
+      if(p.shieldUntil && now>=p.shieldUntil){p.host.classList.remove("shielded");p.shieldUntil=0;}
       if(p.held===null)steer(p,now/1000,dt,now);
       const angle=p.held!==null?-9:p.kind==="walker"?0:clampValue(p.vx*.12,-13,13);
       p.host.style.transform="translate3d("+p.x.toFixed(2)+"px,"+p.y.toFixed(2)+"px,0) rotate("+angle+"deg)";
@@ -456,6 +522,8 @@ function animateModels(now){
 }
 function syncModels(){
   cancelAnimationFrame(modelFrame);
+  for(const shot of pulses.splice(0))shot.bolt.remove();
+  for(const p of pilots)p.host.classList.remove("shielded");
   if(!document.hidden && motionEnabled()){resizePatrol();modelFrame=requestAnimationFrame(animateModels);}
 }
 addEventListener("resize",resizePatrol);
