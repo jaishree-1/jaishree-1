@@ -27,9 +27,9 @@ header{background:#11091deF;backdrop-filter:blur(14px)}
 .hero h1{font-size:clamp(4.3rem,10vw,9rem);letter-spacing:-.075em}
 .hero h1 .name-line{position:relative;width:max-content;max-width:100%;color:#fff0fc;text-shadow:0 1px #eba2f5,0 2px #b56ee5,0 3px #9953c9,0 4px #7040a0,0 5px #512a78,0 7px 1px #32174c,0 13px 27px #06030e}
 .hero h1 .name-line + .name-line{color:#94fbff;text-shadow:0 1px #6ee3ff,0 2px #3cb2e8,0 3px #1e8ebc,0 4px #236ea7,0 5px #28446f,0 7px 1px #242449,0 13px 27px #06030e}
-.name-line::after{content:attr(data-glitch);position:absolute;inset:0;color:#ffc0f9;opacity:0;clip-path:inset(44% 0 44%);animation:signal-glitch 8s infinite}
-.name-line + .name-line::after{animation-delay:1s}
-@keyframes signal-glitch{0%,93%,100%{opacity:0;transform:none}94%,96%{opacity:.7;transform:translateX(-.035em)}95%{opacity:.7;transform:translateX(.045em)}97%{opacity:0}}
+
+
+
 .instrument{min-height:405px;border-color:#7857a3;background:linear-gradient(#a67bde1c 1px,transparent 1px),linear-gradient(90deg,#a67bde1c 1px,transparent 1px),radial-gradient(ellipse at 50% 45%,#372054,#130d22 70%);background-size:28px 28px,28px 28px,auto;box-shadow:0 25px 80px #06030d8f,inset 0 0 35px #ae5cff1f;border-radius:22px}
 .instrument::after{border-color:#ba8aff3b;border-radius:14px}
 .rings{width:min(84%,270px);border-color:#bca8ff62;perspective:650px;background:repeating-radial-gradient(circle,transparent 0 22%,#bf8fff38 22.5% 23%,transparent 23.5% 25%);box-shadow:0 0 28px #9260ed44}
@@ -51,14 +51,10 @@ header{background:#11091deF;backdrop-filter:blur(14px)}
 .scroll-item{translate:var(--scroll-x,0px) 0}
 .scroll-item:focus-within{translate:0 0}
 @media(prefers-reduced-motion:reduce){.scroll-item{translate:0 0}}
-.ripple-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.water-ripple{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:1px solid #9ff8ff;box-shadow:0 0 9px #a468ffb0,inset 0 0 8px #a468ff80;animation:water-ripple 920ms ease-out both}
-.water-ripple::after{content:"";position:absolute;inset:14%;border:1px solid #d1a7ff9c;border-radius:50%}
-@keyframes water-ripple{from{opacity:.7;transform:scale(.12)}to{opacity:0;transform:scale(1.45)}}
-.paused .orbit-rotor,.paused .name-line::after,.paused .water-ripple{animation:none}
+.paused .orbit-rotor,.paused .name-line::after{animation:none}
 .paused .card{transition:none;transform:none}
 @media(max-width:670px){.instrument{min-height:350px}.hero h1{font-size:clamp(4rem,15vw,6.2rem)}}
-@media(prefers-reduced-motion:reduce){.orbit-rotor,.name-line::after,.water-ripple{animation:none}.card,.card:hover{transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.orbit-rotor,.name-line::after{animation:none}.card,.card:hover{transform:none;transition:none}}
 
 /* Comic-print palette and dimensional artwork */
 :root{--bg:#080b17;--panel:#101526;--line:#363d58;--ink:#fff6e7;--muted:#c6ccde;--accent:#66f6ff;--violet:#ff849a;--red:#ff375e}
@@ -71,11 +67,11 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 .hero h1{font-style:italic;line-height:.88;letter-spacing:-.08em}
 .hero h1 .name-line,.hero h1 .name-line + .name-line{color:#fff3df;text-shadow:2px 2px 0 #111528,4px 4px 0 #e8395a,6px 6px 0 #a61d44,8px 8px 0 #482039,10px 10px 0 #12172b}
 .hero h1 .name-line + .name-line{color:var(--red);text-shadow:1px 1px #ffb5b3,3px 3px #331128,5px 5px #161629,7px 7px #48c7d5,9px 9px #11182b}
-.name-line::before,.name-line::after{content:attr(data-glitch);position:absolute;inset:0;pointer-events:none;opacity:0;text-shadow:none;animation:ink-split 6.4s steps(1,end) infinite}
-.name-line::before{color:#71f9ff;clip-path:polygon(0 17%,100% 12%,100% 35%,0 40%);--shift:-.075em}
-.name-line::after{color:#ff7292;clip-path:polygon(0 61%,100% 51%,100% 69%,0 80%);--shift:.09em}
-.name-line + .name-line::before,.name-line + .name-line::after{animation-delay:.12s}
-@keyframes ink-split{0%,67%,76%,100%{opacity:0;transform:none}68%,72%{opacity:.94;transform:translateX(var(--shift)) skewX(-7deg)}70%,74%{opacity:.8;transform:translateX(calc(-.5 * var(--shift))) skewX(5deg)}}
+
+
+
+
+
 .instrument{border:2px solid #ebe3db;border-radius:2px;background:radial-gradient(circle,#41cdd348 1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(ellipse at 50% 46%,#3a2646,#13182b 60%,#0c1020);box-shadow:6px 6px #091021,8px 8px #ef3a60}
 .instrument::after{border:1px solid #f16e7866;border-radius:0;inset:9px}.instrument .mono,.instrument strong,.instrument a{position:relative;z-index:1}
 .rings{border:2px solid #fb507e;box-shadow:2px 0 0 #64f9ff,-4px 1px 0 #ac234f,0 0 35px #ff2c6c38;background:repeating-radial-gradient(circle,transparent 0 19%,#4ef4ff45 20%,transparent 21% 25%)}
@@ -97,17 +93,26 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 
 
 .fx-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;contain:strict}
-.fracture{position:absolute;inset:0;opacity:0;animation:fracture-cycle 5s linear infinite}
-@keyframes fracture-cycle{0%,80%,100%{opacity:0}82%,93%{opacity:1}}
-.fracture i{position:absolute;inset:0;clip-path:var(--facet);background:linear-gradient(135deg,#eff9ff0d,transparent 50%,#070e1818);backdrop-filter:var(--displace);-webkit-backdrop-filter:var(--displace)}
-.fracture svg{position:absolute;width:100%;height:100%;overflow:visible}
-.fracture path{fill:none;stroke:#d2e6ed;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-opacity:.65;stroke-dasharray:1;stroke-dashoffset:1;animation:crack-lines 5s ease-out infinite}
-@keyframes crack-lines{0%,80%,100%{stroke-dashoffset:1}86%,96%{stroke-dashoffset:0}}
-main h2,.card h3{animation:fracture-slip 5s ease-in-out infinite}
-.card:nth-child(even) h3{--slip:-4px}
-@keyframes fracture-slip{0%,80%,100%{transform:none}85%,90%{transform:translateX(var(--slip,4px)) skewX(-1deg)}}
-.name-line::before,.name-line::after,.name-line + .name-line::before,.name-line + .name-line::after{animation:quiet-split 5s linear infinite;color:#dae7ef}
-@keyframes quiet-split{0%,80%,100%{opacity:0;transform:none}84%,91%{opacity:.65;transform:translateX(var(--shift))}}
+
+/* Nested items respond independently, including text inside project cards. */
+@media (any-hover:hover) and (prefers-reduced-motion:no-preference){
+  body:not(.paused) [data-hover-glitch]:hover:not(:has([data-hover-glitch]:hover)){
+    animation:local-type-glitch 1s steps(1,end) infinite;
+  }
+  body:not(.paused) [data-hover-glitch="surface"]:hover:not(:has([data-hover-glitch]:hover)){
+    animation-name:local-edge-glitch;
+  }
+}
+@keyframes local-type-glitch{
+  0%,35%,100%{filter:none}
+  5%,19%{filter:drop-shadow(-1.5px 0 #569aa8) drop-shadow(1px 0 #aa6173)}
+  12%,27%{filter:drop-shadow(1px -.5px #82a9b4)}
+}
+@keyframes local-edge-glitch{
+  0%,38%,100%{filter:none}
+  5%,22%{filter:contrast(1.13) drop-shadow(2px 0 #54838e)}
+  15%,30%{filter:contrast(1.05) drop-shadow(-1px 1px #9f6574)}
+}
 .patrol{position:absolute;left:0;top:0;width:clamp(63px,6.6vw,103px);aspect-ratio:1;pointer-events:none;will-change:transform}
 .patrol canvas{width:100%;height:100%;display:block;pointer-events:auto;cursor:grab;touch-action:none;clip-path:var(--hit,ellipse(30% 45% at 49% 53%));filter:drop-shadow(1px 2px 2px #030710aa)}
 .patrol.air{--hit:ellipse(48% 26% at 50% 50%)}
@@ -127,7 +132,7 @@ main h2,.card h3{animation:fracture-slip 5s ease-in-out infinite}
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap hero-grid">
-<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line" data-glitch="JAI">JAI</span> <span class="name-line" data-glitch="SHREE">SHREE</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
+<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line">JAI</span> <span class="name-line">SHREE</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
 <div class="actions"><a class="cta primary" href="#projects">Explore projects ↘</a><a class="cta" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a></div></div>
 <aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><div class="orbit-scene"><i class="shard"></i><i class="shard small"></i><div class="orbit-rotor"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i></div><div class="core-emblem"><b>JS</b></div></div></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
 </div></div>
@@ -157,16 +162,7 @@ main h2,.card h3{animation:fracture-slip 5s ease-in-out infinite}
 <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
 </dialog>
 <div class="fx-stage" aria-hidden="true">
-<div class="fracture">
-<svg viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><defs>
-<filter id="split-left" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="-8" dy="3"/></filter>
-<filter id="split-right" x="-10%" y="-10%" width="120%" height="120%"><feOffset dx="6" dy="-4"/></filter></defs></svg>
-<i style="--facet:polygon(0 0,64% 0,60% 19%,62% 26%,54% 47%,35% 41%,29% 43%,0 30%);--displace:url(#split-left)"></i>
-<i style="--facet:polygon(54% 47%,73% 54%,77% 52%,100% 65%,100% 100%,42% 100%,47% 75%,45% 70%);--displace:url(#split-right)"></i>
-<svg viewBox="0 0 1000 700" preserveAspectRatio="none"><path pathLength="1" d="M540 329 620 182 600 133 640 0 M540 329 350 287 290 301 0 210 M540 329 730 378 770 364 1000 455 M540 329 450 490 470 525 420 700 M620 182 720 143 748 98 M350 287 308 229 263 218 M450 490 392 509 370 547"/></svg>
-</div>
 <div class="patrol walker"></div><div class="patrol drone air"></div><div class="patrol rover air"></div><div class="patrol scout air"></div><div class="patrol satellite"></div></div>
-<div class="ripple-layer" aria-hidden="true"></div>
 <script>
 const filter = document.querySelector(".filter");
 const buttons = [...filter.querySelectorAll("button")];
@@ -209,13 +205,11 @@ const scrollItems = [...document.querySelectorAll(
   "section.content h2, #about .intro, #projects .filter, #projects .card, #experience .rows li, #contact .actions"
 )];
 scrollItems.forEach(item => item.classList.add("scroll-item"));
-const rippleLayer = document.querySelector(".ripple-layer");
 const instrument = document.querySelector(".instrument");
 const scene = document.querySelector(".orbit-scene");
 const pointerMode = matchMedia("(hover: hover) and (pointer: fine)");
 const motionEnabled = () => !prefersReducedMotion.matches && !document.body.classList.contains("paused");
 let scrollFrame = 0;
-let lastRipple = 0;
 
 function updateScrollItems() {
   scrollFrame = 0;
@@ -247,7 +241,6 @@ function queueScrollItems() {
 function resetPointerEffects() {
   scene.style.removeProperty("--core-x");
   scene.style.removeProperty("--core-y");
-  rippleLayer.replaceChildren();
 }
 
 addEventListener("scroll", queueScrollItems, { passive: true });
@@ -274,19 +267,7 @@ instrument.addEventListener("pointerleave", () => {
   scene.style.removeProperty("--core-y");
 });
 
-addEventListener("pointermove", event => {
-  if (!motionEnabled() || !pointerMode.matches || event.pointerType === "touch" || dialog.open) return;
-  const now = performance.now();
-  if (now - lastRipple < 58) return;
-  lastRipple = now;
-  if (rippleLayer.childElementCount >= 16) rippleLayer.firstElementChild.remove();
-  const ripple = document.createElement("span");
-  ripple.className = "water-ripple";
-  ripple.style.left = event.clientX + "px";
-  ripple.style.top = event.clientY + "px";
-  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-  rippleLayer.append(ripple);
-}, { passive: true });
+
 
 
 // Render articulated, shaded models in their own small high-DPI canvases.
@@ -482,6 +463,10 @@ document.addEventListener("visibilitychange",syncModels);
 prefersReducedMotion.addEventListener("change",syncModels);
 motion.addEventListener("click",syncModels);
 syncModels();
+
+for(const el of document.querySelectorAll("a,button,.name-line,h2,h3,p,li,strong,small,.card,.instrument,.rings,.mark,.mono,footer span,.patrol canvas")){
+  el.dataset.hoverGlitch = el.matches("button,.cta,.card,.instrument,.rings,.mark,.patrol canvas") ? "surface" : "text";
+}
 </script>
 </body>
 </html>
