@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jai Shree, co-founder of Hex Security. Portfolio covering cyber fraud investigation, threat intelligence, VAPT and local AI.">
+<title>Jai Shree — Cybersecurity Portfolio</title>
+<style>
+:root{color-scheme:dark;--bg:#090e17;--panel:#101827;--line:#27394b;--ink:#eff8ff;--muted:#a6b9ca;--accent:#70f3d6;--violet:#bdacff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.25em}a:hover{color:white}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--violet);outline-offset:5px}[hidden]{display:none!important}
+.wrap{width:min(1200px,calc(100% - 3rem));margin:auto}.mono,nav,.filter,label{font:600 .76rem/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase}.mono{color:var(--accent)}.skip{position:absolute;left:1rem;top:-5rem;z-index:5;background:var(--bg);padding:1rem}.skip:focus{top:1rem}
+header{background:#090e17f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}.brand{display:flex;align-items:center;gap:.8rem;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.08em}.mark{display:grid;place-items:center;width:42px;aspect-ratio:1;background:#142b30;color:var(--accent);border:1px solid #3f7c76;font:800 1rem var(--mono)}nav{display:flex;gap:clamp(.6rem,3vw,2.4rem)}nav a{color:var(--muted);text-decoration:none}
+.hero{overflow:hidden;background:radial-gradient(ellipse at 80% 35%,#162f40 0%,transparent 50%),radial-gradient(ellipse at 98% 90%,#211931,transparent 40%),var(--bg);border-bottom:1px solid var(--line)}.hero-grid{min-height:625px;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center;padding-block:5rem}.hero h1{font-weight:900;letter-spacing:-.09em;font-size:clamp(4.6rem,11vw,10rem);line-height:.83;margin:.24em 0}.hero h1 span{color:var(--accent);display:block}.hero p:not(.mono){max-width:47ch;color:var(--muted);font-size:1.12rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.cta,.key,.filter button{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid var(--line);background:#101827;color:var(--ink);text-decoration:none;font:700 .8rem/1.4 var(--mono)}.cta{padding:.9rem 1.2rem}.cta.primary,.filter button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#091b1d}.cta.primary:hover,.filter button:hover{background:white;color:#091b1d}
+.instrument{display:grid;align-content:space-between;min-height:375px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #47707c;padding:1.35rem;background:linear-gradient(#60c7bb10 1px,transparent 1px),linear-gradient(90deg,#60c7bb10 1px,transparent 1px),#0b1622;background-size:24px 24px;box-shadow:15px 15px 0 #86b9ff0b}.instrument::after{content:"";position:absolute;inset:12px;border:1px solid #82e6da25;pointer-events:none}.rings{display:grid;place-items:center;width:min(78%,310px);aspect-ratio:1;justify-self:center;position:relative;border:1px solid #72e6d873;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22%,#88ead13c 22.5% 23%,transparent 23.5% 25%),linear-gradient(135deg,#78efd519,transparent 55%)}.rings::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0deg 315deg,#70f3d650 360deg);animation:sweep 12s linear infinite}.rings b{z-index:1;color:var(--ink);font:900 clamp(3rem,8vw,5rem) var(--mono);text-shadow:0 0 35px #70f3d680}.instrument p{margin:.25rem 0}.instrument a{font-size:.85rem}.paused .rings::before{animation-play-state:paused}@keyframes sweep{to{transform:rotate(360deg)}}
+section.content{padding-block:4.5rem;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.065em;line-height:1;margin:.25em 0 .45em}h3{line-height:1.18;font-size:1.4rem;margin:.6em 0}.intro{color:var(--muted);max-width:65ch}.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}.filter button{padding:.55rem .85rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{position:relative;background:linear-gradient(140deg,#18303b 0%,var(--panel) 45%);padding:1.45rem;border:1px solid var(--line);border-top:2px solid #487888;min-height:225px}.card:nth-child(2n){background:linear-gradient(140deg,#28243e 0%,var(--panel) 45%);border-top-color:#766da8}.card p,.rows small{color:var(--muted)}.card strong{color:var(--violet);font-size:.85rem}.card a{font-size:.9rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.rows{padding:0;list-style:none}.rows li{border-top:1px solid var(--line);padding:.85rem 0}.rows small{display:block}.footer{padding:2.5rem 0;display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);justify-content:space-between}dialog{background:var(--panel);color:var(--ink);width:min(450px,calc(100% - 2rem));border:1px solid var(--line);padding:1.5rem}dialog::backdrop{background:#000a}dialog ul{display:grid;gap:.75rem;padding-left:1.5rem}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+@media(max-width:900px){.hero-grid{gap:1.5rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:670px){.wrap{width:calc(100% - 2rem)}.bar{min-height:64px}nav{display:none}.hero-grid,.split,.cards{grid-template-columns:1fr}.hero-grid{padding-block:3rem}.instrument{min-height:340px}section.content{padding-block:3rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rings::before{animation:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">JS</span>JAI SHREE</a>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Connect</a></nav>
+<button type="button" class="key" data-command hidden>Menu <span aria-hidden="true">&nbsp;⌘K</span></button>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap hero-grid">
+<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1>Jai <span>Shree.</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
+<div class="actions"><a class="cta primary" href="#projects">Explore projects ↘</a><a class="cta" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a></div></div>
+<aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><b>JS</b></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
+</div></div>
+<section class="content" id="about"><div class="wrap split"><div><p class="mono">About</p><h2>Security work grounded in evidence.</h2></div><div><p class="intro">I’m an M.Sc. Computer Science graduate and co-founder of Hex Security. I completed a four-month VAPT internship with CyArt LLP. My interests include digital forensics, SOC operations and cybersecurity tools that help analysts review and document findings.</p><p class="mono">OSINT · Python · Linux · SQL · Qwen · Ollama</p></div></div></section>
+<section class="content" id="projects"><div class="wrap"><p class="mono">Project archive</p><h2>Selected work</h2><div class="filter" role="group" aria-label="Filter projects" hidden>
+<button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Defense</button><button type="button" aria-pressed="false">Assessment</button><button type="button" aria-pressed="false">AI</button><button type="button" aria-pressed="false">Applications</button>
+</div><p id="count" class="mono" role="status">11 projects</p><div class="cards"><article class="card" data-category="Defense"><span class="mono">Defense / 01</span><h3>GARUDA ASTRA</h3><strong>Cyber fraud investigation</strong><p>Evidence intake, AI-assisted analysis and structured reporting for suspicious messages, links, apps and sites.</p></article>
+<article class="card" data-category="Assessment"><span class="mono">Assessment / 02</span><h3>HexBounty</h3><strong>Collaborative project · Release on hold</strong><p>Local AI-assisted workspace for authorized security assessment, scope review and audit trails. Public release is on hold while safeguards are strengthened.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525062215473750016/">Project update ↗</a></article>
+<article class="card" data-category="Defense"><span class="mono">Defense / 03</span><h3>Dark Web Monitoring</h3><strong>Threat intelligence research</strong><p>Defensive monitoring project focused on threat intelligence.</p></article>
+<article class="card" data-category="AI"><span class="mono">AI / 04</span><h3>Local LLM Security</h3><strong>Private inference</strong><p>Worked with Qwen and Ollama to run local inference for security workflows.</p></article>
+<article class="card" data-category="Defense"><span class="mono">Defense / 05</span><h3>HEX SENTINEL AI</h3><strong>Hackathon prototype</strong><p>Interactive prototype for the Rajasthan Police PS01 challenge on scams, phishing and fraudulent apps.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">Project update ↗</a></article>
+<article class="card" data-category="Defense"><span class="mono">Defense / 06</span><h3>Threat Intelligence Source Registry</h3><strong>Data engineering</strong><p>Contributed to source onboarding, CSV import, URL normalization and duplicate handling.</p></article>
+<article class="card" data-category="Defense"><span class="mono">Defense / 07</span><h3>DarkTrace</h3><strong>CyArt team project</strong><p>Database and SQL work for a team project during the CyArt internship.</p></article>
+<article class="card" data-category="Applications"><span class="mono">Applications / 08</span><h3>Cybersecurity Quiz</h3><strong>CyArt individual project</strong><p>A web quiz for cybersecurity awareness and knowledge checks.</p></article>
+<article class="card" data-category="AI"><span class="mono">AI / 09</span><h3>NexoraAI</h3><strong>Android prototype</strong><p>An AI assistant built with Jetpack Compose, Gemini and voice input.</p></article>
+<article class="card" data-category="Assessment"><span class="mono">Assessment / 10</span><h3>NexoraAI Security Workbench</h3><strong>Desktop prototype</strong><p>Tool readiness checks and execution visibility for authorized assessment work.</p></article>
+<article class="card" data-category="Applications"><span class="mono">Applications / 11</span><h3>Veilwatch</h3><strong>Flutter prototype</strong><p>CCTV management interface with multi-camera layouts, recording playback screens and demo alerts.</p></article></div></div></section>
+<section class="content" id="experience"><div class="wrap split">
+<div><p class="mono">Experience</p><h2>Professional work</h2><ul class="rows"><li><strong>Co-Founder</strong><small>Hex Security · Nov 2026–Present</small></li><li><strong>VAPT Intern</strong><small>CyArt LLP · Four-month internship</small></li><li><strong>Data Entry Operator / Former Apprentice</strong><small>National Seeds Corporation Ltd., Central State Farm · 2024–Present</small></li><li><strong>JSA / Computer Operator</strong><small>Jawahar Navodaya School · 2022–2024</small></li><li><strong>Computer Operator</strong><small>Harsh Convent School · 2021–2022</small></li><li><strong>Computer Operator</strong><small>Madan Institute · 2019–2021</small></li></ul></div>
+<div><p class="mono">Education and credentials</p><h2>Training</h2><ul class="rows"><li><strong>M.Sc. Computer Science</strong><small>Maharaja Ganga Singh University · 2026</small></li><li><strong>Certified LLM Security Expert</strong><small>Red Team Leaders</small></li><li><strong>Ethical Hacking Essentials</strong><small>EC-Council</small></li><li><strong>Computer Operator and Programming Assistant</strong><small>ITI · 2022</small></li><li><strong>RS-CIT</strong><small>Vardhman Mahaveer Open University · 2018</small></li></ul></div>
+</div></section>
+<section class="content" id="contact"><div class="wrap"><p class="mono">Contact</p><h2>Connect with me</h2><div class="actions"><a class="cta primary" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a><a class="cta" href="https://github.com/jaishree-1">GitHub ↗</a></div></div></section>
+</main>
+<footer class="wrap footer"><span>© Jai Shree</span><button type="button" class="key" id="motion" hidden aria-pressed="false">Pause animation</button><a href="#top">Back to top ↑</a></footer>
+<dialog id="command" aria-labelledby="command-title">
+<form method="dialog" class="dialog-head"><strong id="command-title">Jump to a section</strong><button class="key">Close</button></form>
+<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
+</dialog>
+<script>
+const filter = document.querySelector(".filter");
+const buttons = [...filter.querySelectorAll("button")];
+const cards = [...document.querySelectorAll(".card")];
+const count = document.querySelector("#count");
+filter.hidden = false;
+filter.addEventListener("click", (event) => {
+  const chosen = event.target.closest("button");
+  if (!chosen) return;
+  const category = chosen.textContent;
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(button === chosen)));
+  cards.forEach(card => { card.hidden = category !== "All" && card.dataset.category !== category; });
+  const visible = cards.filter(card => !card.hidden).length;
+  count.textContent = visible + (visible === 1 ? " project" : " projects");
+});
+const dialog = document.querySelector("#command");
+const command = document.querySelector("[data-command]");
+command.hidden = false;
+command.addEventListener("click", () => dialog.showModal());
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  event.preventDefault();
+  if (dialog.open) dialog.close();
+  else dialog.showModal();
+});
+dialog.querySelectorAll("a").forEach(link => link.addEventListener("click", () => dialog.close()));
+const motion = document.querySelector("#motion");
+const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const updateMotionControl = () => { motion.hidden = prefersReducedMotion.matches; };
+updateMotionControl();
+prefersReducedMotion.addEventListener("change", updateMotionControl);
+motion.addEventListener("click", () => {
+  const paused = document.body.classList.toggle("paused");
+  motion.setAttribute("aria-pressed", String(paused));
+  motion.textContent = paused ? "Resume animation" : "Pause animation";
+});
+</script>
+</body>
+</html>
