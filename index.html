@@ -94,6 +94,29 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 .scroll-item:focus-within{opacity:1}
 .paused .name-line::before,.paused .name-line::after,.paused .shard{animation:none}
 @media(prefers-reduced-motion:reduce){.name-line::before,.name-line::after,.shard{animation:none}.scroll-item{opacity:1}}
+
+/* Three seconds of distortion in each five-second cycle. */
+.fx-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;contain:strict}
+.rift{position:absolute;inset:0;opacity:0;animation:rift-window 5s linear infinite}
+@keyframes rift-window{0%,60%,100%{opacity:0}6%,48%{opacity:1}}
+.rift::before,.rift::after{content:"";position:absolute;inset:-8%;pointer-events:none}
+.rift::before{background:repeating-linear-gradient(0deg,transparent 0 4px,#32e2ff11 4px 5px),linear-gradient(105deg,#ff245912,transparent 35% 70%,#40ddff1a);box-shadow:inset 7vw 0 12vw -8vw #fc3455,inset -7vw 0 12vw -8vw #38dfff}
+.rift::after{background:linear-gradient(100deg,#ff355947,transparent 41% 55%,#48ecff44);backdrop-filter:hue-rotate(24deg) saturate(1.5);clip-path:polygon(0 19%,38% 19%,41% 17%,100% 17%,100% 20%,41% 20%,38% 22%,0 22%,0 51%,71% 51%,74% 49%,100% 49%,100% 50%,75% 50%,72% 53%,0 53%,0 79%,50% 79%,53% 76%,100% 76%,100% 78%,53% 78%,50% 82%,0 82%);animation:rift-slide 5s ease-in-out infinite}
+@keyframes rift-slide{0%{transform:translate(-2%,8%)}32%{transform:translate(1%,0)}60%,100%{transform:translate(-1%,-9%)}}
+header .brand,main h2,main h3,footer span{animation:print-shift 5s ease-in-out infinite}
+@keyframes print-shift{0%,60%,100%{text-shadow:0 0 transparent}14%,41%{text-shadow:-1.7px .3px #fa315e,1.7px -.3px #31eaff}}
+.patrol{position:absolute;left:0;bottom:12px;width:clamp(48px,5.5vw,76px);aspect-ratio:1;animation:walk-route 22s linear infinite;filter:drop-shadow(1px 2px 1px #080819)}
+.patrol canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.patrol .pose-a{animation:pose-a .52s steps(1,end) infinite}
+.patrol .pose-b{animation:pose-b .52s steps(1,end) infinite}
+@keyframes pose-a{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pose-b{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes walk-route{0%{transform:translateX(-120%)}48%,100%{transform:translateX(calc(100vw + 12px))}}
+.patrol.drone{bottom:auto;top:clamp(76px,13vh,144px);width:clamp(44px,5vw,70px);animation:fly-route 19s linear -11s infinite}
+@keyframes fly-route{0%{transform:translate(100vw,0) rotate(-5deg)}16%{transform:translate(65vw,16px) rotate(3deg)}35%{transform:translate(25vw,-8px) rotate(-4deg)}48%,100%{transform:translate(-130%,12px)}}
+.paused .fx-stage{display:none}
+.paused :is(header .brand, main h2, main h3, footer span){animation:none}
+@media(prefers-reduced-motion:reduce){.fx-stage{display:none}header .brand,main h2,main h3,footer span{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -134,6 +157,7 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 <form method="dialog" class="dialog-head"><strong id="command-title">Jump to a section</strong><button class="key">Close</button></form>
 <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
 </dialog>
+<div class="fx-stage" aria-hidden="true"><div class="rift"></div><div class="patrol walker"></div><div class="patrol drone"></div></div>
 <div class="ripple-layer" aria-hidden="true"></div>
 <script>
 const filter = document.querySelector(".filter");
@@ -255,6 +279,45 @@ addEventListener("pointermove", event => {
   ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
   rippleLayer.append(ripple);
 }, { passive: true });
+
+/* Two pixel poses give each original robot a distinct gait or rotor beat. */
+const robotPalette = {
+  k: "#111425", b: "#455675", s: "#aebfd4", w: "#fff2df",
+  r: "#ef355a", d: "#9a2247", c: "#61f6ff", t: "#27839c"
+};
+function drawPatrol(type, body, poses) {
+  const patrol = document.querySelector(".patrol." + type);
+  poses.forEach((pose, index) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 24;
+    canvas.className = index === 0 ? "pose-a" : "pose-b";
+    const pen = canvas.getContext("2d");
+    if (!pen) return;
+    const sprite = [...body, ...pose];
+    const yOffset = Math.floor((24 - sprite.length) / 2);
+    sprite.forEach((line, y) => {
+      [...line].forEach((pixel, x) => {
+        if (!robotPalette[pixel]) return;
+        pen.fillStyle = robotPalette[pixel];
+        pen.fillRect(x, y + yOffset, 1, 1);
+      });
+    });
+    patrol.append(canvas);
+  });
+}
+drawPatrol("walker", [
+  "..........cc", ".........bk", ".......kssssk", "......ksbbrrsk",
+  "......kbbkcccck", ".......kbbsssk", "........kbbk",
+  "....krrkssrrssk", "...krddkbrwrrsbk", "...kdbkkbbcrbkssk",
+  "....kk.skbbbk.kssk", "......ksbksssk.kk", ".......kbbbk"
+], [
+  ["......kssk.bbk",".....kbbk...ssk","....kssk....kbk","....kbb....kbssk","...ksssk...kkkkk"],
+  [".......ksbkssk","........kbbbk",".......ksskkbk",".......kbk..kssk","......ksssk..kkk"]
+]);
+drawPatrol("drone", [], [
+  ["..ccccccc......ccccccc",".....sk...........sk","....kbbk..krrk..kbbk",".....kbkkssrrsskkbk",".......kbbssssbbk",".......ksccccccsk","........kbbrrbbk",".......ksk.kk.ksk",".......tc.....ct"],
+  ["....cccc.........cccc",".....sk...........sk","....kbbk..krrk..kbbk",".....kbkkssrrsskkbk",".......kbbssssbbk",".......ksccccccsk","........kbbrrbbk",".......ksk.kk.ksk",".......cc.....cc",".......t.......t"]
+]);
 </script>
 </body>
 </html>
