@@ -16,6 +16,47 @@ header{background:#090e17f2;border-bottom:1px solid var(--line);position:sticky;
 section.content{padding-block:4.5rem;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.065em;line-height:1;margin:.25em 0 .45em}h3{line-height:1.18;font-size:1.4rem;margin:.6em 0}.intro{color:var(--muted);max-width:65ch}.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}.filter button{padding:.55rem .85rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{position:relative;background:linear-gradient(140deg,#18303b 0%,var(--panel) 45%);padding:1.45rem;border:1px solid var(--line);border-top:2px solid #487888;min-height:225px}.card:nth-child(2n){background:linear-gradient(140deg,#28243e 0%,var(--panel) 45%);border-top-color:#766da8}.card p,.rows small{color:var(--muted)}.card strong{color:var(--violet);font-size:.85rem}.card a{font-size:.9rem}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.rows{padding:0;list-style:none}.rows li{border-top:1px solid var(--line);padding:.85rem 0}.rows small{display:block}.footer{padding:2.5rem 0;display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);justify-content:space-between}dialog{background:var(--panel);color:var(--ink);width:min(450px,calc(100% - 2rem));border:1px solid var(--line);padding:1.5rem}dialog::backdrop{background:#000a}dialog ul{display:grid;gap:.75rem;padding-left:1.5rem}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 @media(max-width:900px){.hero-grid{gap:1.5rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:670px){.wrap{width:calc(100% - 2rem)}.bar{min-height:64px}nav{display:none}.hero-grid,.split,.cards{grid-template-columns:1fr}.hero-grid{padding-block:3rem}.instrument{min-height:340px}section.content{padding-block:3rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rings::before{animation:none}}
+
+:root{--bg:#0b0716;--panel:#171027;--line:#3e2c58;--ink:#faf5ff;--muted:#c4b4d3;--accent:#70f9ff;--violet:#f2a4ff}
+body{background:radial-gradient(ellipse at 85% 42%,#29113e 0%,transparent 55%),var(--bg);overflow-x:clip}
+header{background:#11091deF;backdrop-filter:blur(14px)}
+.mark{background:#251236;border-color:#754bad}
+.hero{position:relative;background:radial-gradient(ellipse at 81% 54%,#42216b,transparent 45%),radial-gradient(ellipse at 3% 0%,#2c1648,transparent 56%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#bd8fff18 1px,transparent 1px),linear-gradient(90deg,#bd8fff18 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent 20%,#000)}
+.hero-grid{position:relative}
+.hero h1{font-size:clamp(4.3rem,10vw,9rem);letter-spacing:-.075em}
+.hero h1 .name-line{position:relative;width:max-content;max-width:100%;color:#fff0fc;text-shadow:0 1px #eba2f5,0 2px #b56ee5,0 3px #9953c9,0 4px #7040a0,0 5px #512a78,0 7px 1px #32174c,0 13px 27px #06030e}
+.hero h1 .name-line + .name-line{color:#94fbff;text-shadow:0 1px #6ee3ff,0 2px #3cb2e8,0 3px #1e8ebc,0 4px #236ea7,0 5px #28446f,0 7px 1px #242449,0 13px 27px #06030e}
+.name-line::after{content:attr(data-glitch);position:absolute;inset:0;color:#ffc0f9;opacity:0;clip-path:inset(44% 0 44%);animation:signal-glitch 8s infinite}
+.name-line + .name-line::after{animation-delay:1s}
+@keyframes signal-glitch{0%,93%,100%{opacity:0;transform:none}94%,96%{opacity:.7;transform:translateX(-.035em)}95%{opacity:.7;transform:translateX(.045em)}97%{opacity:0}}
+.instrument{min-height:405px;border-color:#7857a3;background:linear-gradient(#a67bde1c 1px,transparent 1px),linear-gradient(90deg,#a67bde1c 1px,transparent 1px),radial-gradient(ellipse at 50% 45%,#372054,#130d22 70%);background-size:28px 28px,28px 28px,auto;box-shadow:0 25px 80px #06030d8f,inset 0 0 35px #ae5cff1f;border-radius:22px}
+.instrument::after{border-color:#ba8aff3b;border-radius:14px}
+.rings{width:min(84%,270px);border-color:#bca8ff62;perspective:650px;background:repeating-radial-gradient(circle,transparent 0 22%,#bf8fff38 22.5% 23%,transparent 23.5% 25%);box-shadow:0 0 28px #9260ed44}
+.rings::before{background:conic-gradient(transparent 0deg 315deg,#6ff6ff54 360deg)}
+.orbit-scene{display:grid;place-items:center;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--core-x,0deg)) rotateY(var(--core-y,0deg))}
+.orbit-rotor{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;animation:core-spin 16s linear infinite}
+.orbit{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;border:1px solid #82faff;box-shadow:0 0 12px #70f9ff80,inset 0 0 12px #70f9ff48;transform:rotateX(66deg)}
+.orbit:nth-child(2){transform:rotateY(65deg) rotateX(-24deg);border-color:#ef9cff;box-shadow:0 0 12px #df8bff99}
+.orbit:nth-child(3){transform:rotateY(-58deg) rotateX(-38deg);border-color:#bd9aff;box-shadow:0 0 12px #ad86ff99}
+.orbit::after{content:"";position:absolute;top:0;left:48%;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 13px 4px var(--accent)}
+.core-emblem{display:grid;place-items:center;width:45%;aspect-ratio:1;transform:translateZ(18px);clip-path:polygon(50% 0,93% 23%,93% 76%,50% 100%,7% 76%,7% 23%);background:linear-gradient(145deg,#8cfaff,#9a67ee 52%,#271844)}
+.core-emblem b{display:grid;place-items:center;width:95%;height:95%;clip-path:inherit;background:linear-gradient(145deg,#4d337c,#160e26 64%);font-size:clamp(2rem,6vw,4rem)}
+@keyframes core-spin{from{transform:rotateY(0deg) rotateZ(-15deg)}to{transform:rotateY(360deg) rotateZ(-15deg)}}
+.cta,.key,.filter button{background:#211633;border-color:#574074;border-radius:7px}
+.card,.card:nth-child(2n){background:radial-gradient(ellipse at top left,#392154,transparent 75%),var(--panel);border-color:#654586;border-radius:14px;transition:border-color 180ms,box-shadow 180ms,transform 180ms}
+.card:nth-child(2n){background:radial-gradient(ellipse at top left,#1a4055,transparent 75%),var(--panel)}
+.card:hover,.card:focus-within{border-color:var(--accent);box-shadow:0 16px 35px #03020a80}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:perspective(800px) translateY(-5px) rotateX(3deg)}}
+.scroll-heading{transform:translateX(var(--scroll-x,0px))}
+.ripple-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.water-ripple{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:1px solid #9ff8ff;box-shadow:0 0 9px #a468ffb0,inset 0 0 8px #a468ff80;animation:water-ripple 920ms ease-out both}
+.water-ripple::after{content:"";position:absolute;inset:14%;border:1px solid #d1a7ff9c;border-radius:50%}
+@keyframes water-ripple{from{opacity:.7;transform:scale(.12)}to{opacity:0;transform:scale(1.45)}}
+.paused .orbit-rotor,.paused .name-line::after,.paused .water-ripple{animation:none}
+.paused .card{transition:none;transform:none}
+@media(max-width:670px){.instrument{min-height:350px}.hero h1{font-size:clamp(4rem,15vw,6.2rem)}}
+@media(prefers-reduced-motion:reduce){.orbit-rotor,.name-line::after,.water-ripple{animation:none}.card,.card:hover{transform:none;transition:none}}
 </style>
 </head>
 <body id="top">
@@ -27,9 +68,9 @@ section.content{padding-block:4.5rem;border-bottom:1px solid var(--line)}h2{font
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap hero-grid">
-<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1>Jai <span>Shree.</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
+<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line" data-glitch="Jai">Jai</span> <span class="name-line" data-glitch="Shree.">Shree.</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
 <div class="actions"><a class="cta primary" href="#projects">Explore projects ↘</a><a class="cta" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a></div></div>
-<aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><b>JS</b></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
+<aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><div class="orbit-scene"><div class="orbit-rotor"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i></div><div class="core-emblem"><b>JS</b></div></div></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
 </div></div>
 <section class="content" id="about"><div class="wrap split"><div><p class="mono">About</p><h2>Security work grounded in evidence.</h2></div><div><p class="intro">I’m an M.Sc. Computer Science graduate and co-founder of Hex Security. I completed a four-month VAPT internship with CyArt LLP. My interests include digital forensics, SOC operations and cybersecurity tools that help analysts review and document findings.</p><p class="mono">OSINT · Python · Linux · SQL · Qwen · Ollama</p></div></div></section>
 <section class="content" id="projects"><div class="wrap"><p class="mono">Project archive</p><h2>Selected work</h2><div class="filter" role="group" aria-label="Filter projects" hidden>
@@ -56,6 +97,7 @@ section.content{padding-block:4.5rem;border-bottom:1px solid var(--line)}h2{font
 <form method="dialog" class="dialog-head"><strong id="command-title">Jump to a section</strong><button class="key">Close</button></form>
 <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
 </dialog>
+<div class="ripple-layer" aria-hidden="true"></div>
 <script>
 const filter = document.querySelector(".filter");
 const buttons = [...filter.querySelectorAll("button")];
@@ -92,6 +134,76 @@ motion.addEventListener("click", () => {
   motion.setAttribute("aria-pressed", String(paused));
   motion.textContent = paused ? "Resume animation" : "Pause animation";
 });
+
+const headings = [...document.querySelectorAll("section.content h2")];
+headings.forEach(heading => heading.classList.add("scroll-heading"));
+const rippleLayer = document.querySelector(".ripple-layer");
+const instrument = document.querySelector(".instrument");
+const scene = document.querySelector(".orbit-scene");
+const pointerMode = matchMedia("(hover: hover) and (pointer: fine)");
+const motionEnabled = () => !prefersReducedMotion.matches && !document.body.classList.contains("paused");
+let scrollFrame = 0;
+let lastRipple = 0;
+
+function updateScrollHeadings() {
+  scrollFrame = 0;
+  const enabled = motionEnabled();
+  const viewport = innerHeight;
+  const range = innerWidth < 670 ? 16 : 38;
+  headings.forEach((heading, index) => {
+    const progress = Math.max(0, Math.min(1, (viewport - heading.getBoundingClientRect().top) / (viewport * .63)));
+    const direction = index % 2 === 0 ? -1 : 1;
+    heading.style.setProperty("--scroll-x", (enabled ? direction * range * (1 - progress) : 0) + "px");
+  });
+}
+
+function queueScrollHeadings() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollHeadings);
+}
+
+function resetPointerEffects() {
+  scene.style.removeProperty("--core-x");
+  scene.style.removeProperty("--core-y");
+  rippleLayer.replaceChildren();
+}
+
+addEventListener("scroll", queueScrollHeadings, { passive: true });
+addEventListener("resize", queueScrollHeadings);
+prefersReducedMotion.addEventListener("change", () => {
+  resetPointerEffects();
+  queueScrollHeadings();
+});
+pointerMode.addEventListener("change", resetPointerEffects);
+motion.addEventListener("click", () => {
+  resetPointerEffects();
+  queueScrollHeadings();
+});
+updateScrollHeadings();
+
+instrument.addEventListener("pointermove", event => {
+  if (!motionEnabled() || !pointerMode.matches || event.pointerType === "touch") return;
+  const box = instrument.getBoundingClientRect();
+  scene.style.setProperty("--core-x", ((.5 - (event.clientY - box.top) / box.height) * 32) + "deg");
+  scene.style.setProperty("--core-y", (((event.clientX - box.left) / box.width - .5) * 38) + "deg");
+}, { passive: true });
+instrument.addEventListener("pointerleave", () => {
+  scene.style.removeProperty("--core-x");
+  scene.style.removeProperty("--core-y");
+});
+
+addEventListener("pointermove", event => {
+  if (!motionEnabled() || !pointerMode.matches || event.pointerType === "touch" || dialog.open) return;
+  const now = performance.now();
+  if (now - lastRipple < 58) return;
+  lastRipple = now;
+  if (rippleLayer.childElementCount >= 16) rippleLayer.firstElementChild.remove();
+  const ripple = document.createElement("span");
+  ripple.className = "water-ripple";
+  ripple.style.left = event.clientX + "px";
+  ripple.style.top = event.clientY + "px";
+  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  rippleLayer.append(ripple);
+}, { passive: true });
 </script>
 </body>
 </html>
