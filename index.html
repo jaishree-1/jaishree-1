@@ -122,7 +122,13 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 .paused main h2,.paused .card h3{animation:none}
 @media(prefers-reduced-motion:reduce){.fx-stage{display:none}main h2,.card h3{animation:none}.hero .name-line::before,.hero .name-line::after{animation:none}}
 
-.energy-bolt{position:absolute;left:0;top:0;width:20px;height:3px;pointer-events:none;border-radius:90%;background:linear-gradient(90deg,transparent,var(--bolt-color) 60%,#fff);box-shadow:2px 0 5px var(--bolt-color);transform-origin:100% 50%}
+
+.energy-bolt{position:absolute;left:0;top:0;width:30px;height:3px;pointer-events:none;border-radius:100%;background:linear-gradient(90deg,transparent,#ffe1ad88 66%,#fff4d1);transform-origin:100% 50%}
+.energy-bolt::after{content:"";position:absolute;right:0;top:-1.5px;width:10px;height:6px;border-radius:35% 75% 70% 35%;background:linear-gradient(#fff8d9,#dfb16a 46%,#805b37 84%,#dfb177);box-shadow:-2px 0 4px #f3c786}
+.muzzle,.impact{position:absolute;pointer-events:none;width:30px;height:20px;margin:-10px -15px;background:radial-gradient(ellipse,#fff6d4 18%,#ffc977 45%,#db8842 72%);clip-path:polygon(0 48%,35% 34%,20% 2%,62% 33%,98% 4%,77% 45%,100% 59%,69% 63%,84% 98%,41% 70%,18% 86%,28% 60%);animation:flash-out 180ms ease-out both}
+.impact{background:repeating-conic-gradient(from 12deg,#ffdf99 0deg 5deg,transparent 7deg 44deg);clip-path:none;border-radius:50%;mask-image:radial-gradient(transparent 17%,black 24%,black 52%,transparent 70%);animation-duration:420ms}
+@keyframes flash-out{from{scale:.45;opacity:.95}to{scale:1.6;opacity:0}}
+
 .patrol.shielded::after{content:"";position:absolute;inset:16% 8%;border:1px solid #a8f5ff;border-radius:50%;box-shadow:inset 0 0 9px #81cbdc80;animation:shield-ring .4s ease-out both;pointer-events:none}
 @keyframes shield-ring{from{opacity:.95;scale:.64}to{opacity:0;scale:1.1}}
 </style>
@@ -405,12 +411,23 @@ const stage=document.querySelector(".fx-stage");
 const pulses=[];
 let nextEncounter=0;
 
+function burst(type,x,y,angle=0){
+  const fx=document.createElement("i");
+  fx.className=type;fx.style.left=x+"px";fx.style.top=y+"px";fx.style.rotate=angle+"rad";
+  fx.addEventListener("animationend",()=>fx.remove(),{once:true});
+  stage.prepend(fx);
+}
+
 function launchPulse(source,target,now,counter=false){
   const bolt=document.createElement("i");
   bolt.className="energy-bolt";
-  bolt.style.setProperty("--bolt-color",counter?"#ffab8e":"#86eafa");
+  const sx=source.x+source.size/2,sy=source.y+source.size/2;
+  const dx=target.x+target.size/2-sx,dy=target.y+target.size/2-sy;
+  const angle=Math.atan2(dy,dx);
+  const x=sx+Math.cos(angle)*source.size*.23,y=sy+Math.sin(angle)*source.size*.23;
+  burst("muzzle",x,y,angle);
   stage.prepend(bolt);
-  pulses.push({bolt,source,target,counter,start:now,x:source.x+source.size*.5,y:source.y+source.size*.5});
+  pulses.push({bolt,source,target,counter,start:now,x,y});
 }
 
 function relocate(p,now){
@@ -423,7 +440,8 @@ function relocate(p,now){
     if(dist>bestDistance){p.ax=ax;p.ay=ay;bestDistance=dist;}
     if(dist>=radius)break;
   }
-  p.fleeUntil=now+1250;p.active=p.fleeUntil;p.rest=0;
+  const travel=Math.hypot(p.ax*w-p.x,p.ay*h-p.y);
+  p.fleeUntil=now+1000+travel/70*1000;p.active=p.fleeUntil;p.rest=0;
 }
 
 function advancePulses(now){
@@ -432,9 +450,10 @@ function advancePulses(now){
     const dx=target.x+target.size*.5-shot.x,dy=target.y+target.size*.5-shot.y;
     const progress=Math.min(1,(now-shot.start)/360);
     const x=shot.x+dx*progress,y=shot.y+dy*progress;
-    shot.bolt.style.transform="translate("+ (x-20)+"px,"+(y-1.5)+"px) rotate("+Math.atan2(dy,dx)+"rad)";
+    shot.bolt.style.transform="translate("+ (x-30)+"px,"+(y-1.5)+"px) rotate("+Math.atan2(dy,dx)+"rad)";
     if(progress<1)continue;
     shot.bolt.remove();pulses.splice(i,1);
+    burst("impact",x,y);
     target.host.classList.add("shielded");target.shieldUntil=now+420;
     if(!shot.counter && target.held===null){
       launchPulse(target,shot.source,now,true);
@@ -459,6 +478,25 @@ function encounter(e){
   source.active=now+750;
 }
 
+function bumpAlongDrag(p,oldX,oldY,now){
+  const sx=oldX+p.size/2,sy=oldY+p.size/2;
+  const dx=p.x-oldX,dy=p.y-oldY,length2=dx*dx+dy*dy;
+  if(!length2)return;
+  for(const q of pilots){
+    if(q===p||q.held!==null||q.bumpUntil>now)continue;
+    const cx=q.x+q.size/2,cy=q.y+q.size/2;
+    const t=clampValue(((cx-sx)*dx+(cy-sy)*dy)/length2,0,1);
+    const x=sx+dx*t,y=sy+dy*t;
+    if(Math.hypot(cx-x,cy-y)>(p.size+q.size)*.23)continue;
+    const len=Math.sqrt(length2),nx=dx/len,ny=dy/len;
+    const [w,h]=bounds(q);
+    q.ax=clampValue(q.x+nx*q.size,0,w)/(w||1);
+    q.ay=clampValue(q.y+ny*q.size,0,h)/(h||1);
+    q.vx=nx*225;q.vy=ny*225;q.bumpUntil=now+550;q.rest=now+950;
+    burst("impact",(x+cx)/2,(y+cy)/2);
+  }
+}
+
 for(const p of pilots){
   const canvas=p.host.querySelector("canvas");
   if(!canvas)continue;
@@ -466,12 +504,14 @@ for(const p of pilots){
   canvas.addEventListener("pointerdown",e=>{
     if(p.held!==null||e.button!==0)return;
     e.preventDefault();p.held=e.pointerId;p.dx=e.clientX-p.x;p.dy=e.clientY-p.y;
-    p.vx=p.vy=0;canvas.setPointerCapture(e.pointerId);p.host.classList.add("held");
+    p.fleeUntil=0;p.vx=p.vy=0;canvas.setPointerCapture(e.pointerId);p.host.classList.add("held");
   });
   canvas.addEventListener("pointermove",e=>{
     if(e.pointerId!==p.held)return;
     const [w,h]=bounds(p);
+    const oldX=p.x,oldY=p.y;
     p.x=clampValue(e.clientX-p.dx,0,w);p.y=clampValue(e.clientY-p.dy,0,h);
+    bumpAlongDrag(p,oldX,oldY,performance.now());
     p.ax=p.x/(w||1);p.ay=p.y/(h||1);
     p.host.style.transform="translate3d("+p.x+"px,"+p.y+"px,0)";
   });
@@ -498,10 +538,13 @@ function steer(p,t,dt,now){
     ty+=kick*(Math.abs(dy)<1?-1:dy/(distance||1));
     p.active=now+350;
   }
-  const spring=p.fleeUntil>now?25:10;
+  const spring=p.fleeUntil>now?5:10;
   p.vx+=(clampValue(tx,0,w)-p.x)*spring*dt;
   p.vy+=(clampValue(ty,0,h)-p.y)*spring*dt;
   const damping=Math.exp(-4.7*dt);p.vx*=damping;p.vy*=damping;
+  if(p.fleeUntil>now && !(p.bumpUntil>now)){
+    const factor=Math.min(1,70/(Math.hypot(p.vx,p.vy)||1));p.vx*=factor;p.vy*=factor;
+  }
   p.x=clampValue(p.x+p.vx*dt,0,w);p.y=clampValue(p.y+p.vy*dt,0,h);
 }
 let modelFrame=0,lastPaint=-100;
@@ -522,6 +565,7 @@ function animateModels(now){
 }
 function syncModels(){
   cancelAnimationFrame(modelFrame);
+  stage.querySelectorAll(".impact,.muzzle").forEach(fx=>fx.remove());
   for(const shot of pulses.splice(0))shot.bolt.remove();
   for(const p of pilots)p.host.classList.remove("shielded");
   if(!document.hidden && motionEnabled()){resizePatrol();modelFrame=requestAnimationFrame(animateModels);}
