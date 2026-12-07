@@ -4,7 +4,7 @@
 
 **Co-Founder at Hex Security · VAPT · Cyber Threat Intelligence · AI Security**
 
-[LinkedIn](https://www.linkedin.com/in/jaishree123/) · [Projects](#featured-projects) · [Experience](#experience) · [Credentials](#education-and-credentials)
+[Live portfolio ↗](https://jaishree-1.github.io/jaishree-1/) · [LinkedIn](https://www.linkedin.com/in/jaishree123/) · [Projects](#featured-projects) · [Experience](#experience) · [Credentials](#education-and-credentials)
 
 </div>
 
