@@ -105,15 +105,19 @@ header{background:#090c18f5;border-bottom-color:#38405a}
 @keyframes rift-slide{0%{transform:translate(-2%,8%)}32%{transform:translate(1%,0)}60%,100%{transform:translate(-1%,-9%)}}
 header .brand,main h2,main h3,footer span{animation:print-shift 5s ease-in-out infinite}
 @keyframes print-shift{0%,60%,100%{text-shadow:0 0 transparent}14%,41%{text-shadow:-1.7px .3px #fa315e,1.7px -.3px #31eaff}}
-.patrol{position:absolute;left:0;bottom:12px;width:clamp(48px,5.5vw,76px);aspect-ratio:1;animation:walk-route 22s linear infinite;filter:drop-shadow(1px 2px 1px #080819)}
-.patrol canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.patrol .pose-a{animation:pose-a .52s steps(1,end) infinite}
-.patrol .pose-b{animation:pose-b .52s steps(1,end) infinite}
-@keyframes pose-a{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes pose-b{0%,100%{opacity:0}50%{opacity:1}}
-@keyframes walk-route{0%{transform:translateX(-120%)}48%,100%{transform:translateX(calc(100vw + 12px))}}
-.patrol.drone{bottom:auto;top:clamp(76px,13vh,144px);width:clamp(44px,5vw,70px);animation:fly-route 19s linear -11s infinite}
-@keyframes fly-route{0%{transform:translate(100vw,0) rotate(-5deg)}16%{transform:translate(65vw,16px) rotate(3deg)}35%{transform:translate(25vw,-8px) rotate(-4deg)}48%,100%{transform:translate(-130%,12px)}}
+
+.rift-tile{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:clamp(34px,8vh,85px);color:var(--tone);opacity:.83;
+  background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/6px 6px,linear-gradient(140deg,transparent 50%,currentColor 51% 62%,transparent 63%);
+  clip-path:polygon(0 0,100% 0,100% 13%,84% 13%,84% 29%,68% 29%,68% 46%,51% 46%,51% 62%,34% 62%,34% 80%,15% 80%,15% 100%,0 100%);
+  animation:tile-shear 5s linear infinite;pointer-events:none}
+@keyframes tile-shear{0%{transform:translate(-12px,6px) scaleX(var(--flip));filter:hue-rotate(0deg)}22%{transform:translate(8px,0) scaleX(var(--flip));filter:hue-rotate(30deg)}24%,40%{transform:translate(-4px,5px) scaleX(var(--flip));filter:hue-rotate(85deg)}60%,100%{transform:translate(19px,-8px) scaleX(var(--flip));filter:hue-rotate(150deg)}}
+.frame-break{position:absolute;inset:4% 1%;background:linear-gradient(90deg,#ff355d,#ffde4a 26%,#72ff82 49%,#5392ff 72%,#ff55cf);
+  clip-path:polygon(0 0,18% 0,17% .5%,1% .5%,1% 10%,0 11%,0 0,100% 0,100% 24%,99.5% 25%,99.5% 1%,84% 1%,85% .5%,100% .5%,100% 100%,73% 100%,74% 99.5%,99% 99.5%,99% 91%,100% 90%,100% 100%,0 100%,0 76%,.5% 75%,.5% 98%,14% 98%,13% 98.6%,0 98.6%);opacity:.72}
+.patrol{position:absolute;left:0;bottom:5px;width:clamp(71px,7.6vw,118px);aspect-ratio:1;animation:walk-route 22s linear infinite;filter:drop-shadow(1px 3px 3px #070917aa)}
+.patrol canvas{display:block;width:100%;height:100%}
+@keyframes walk-route{0%{transform:translateX(-110%)}65%,100%{transform:translateX(calc(100vw + 16px))}}
+.patrol.drone{bottom:auto;top:clamp(72px,12vh,110px);width:clamp(76px,8.8vw,140px);animation:fly-route 19s ease-in-out -4s infinite}
+@keyframes fly-route{0%{transform:translate(101vw,-5px) rotate(-9deg)}17%{transform:translate(73vw,18px) rotate(-13deg)}25%{transform:translate(69vw,3px) rotate(5deg)}33%{transform:translate(68vw,8px) rotate(-2deg)}46%{transform:translate(39vw,28px) rotate(-10deg)}67%,100%{transform:translate(-130%,-9px) rotate(7deg)}}
 .paused .fx-stage{display:none}
 .paused :is(header .brand, main h2, main h3, footer span){animation:none}
 @media(prefers-reduced-motion:reduce){.fx-stage{display:none}header .brand,main h2,main h3,footer span{animation:none}}
@@ -157,7 +161,7 @@ header .brand,main h2,main h3,footer span{animation:print-shift 5s ease-in-out i
 <form method="dialog" class="dialog-head"><strong id="command-title">Jump to a section</strong><button class="key">Close</button></form>
 <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
 </dialog>
-<div class="fx-stage" aria-hidden="true"><div class="rift"></div><div class="patrol walker"></div><div class="patrol drone"></div></div>
+<div class="fx-stage" aria-hidden="true"><div class="rift"><i class="frame-break"></i><i class="rift-tile" style="--x:2%;--y:17%;--w:11vw;--tone:#ff3358;--flip:1"></i><i class="rift-tile" style="--x:85%;--y:12%;--w:9vw;--tone:#63ff7e;--flip:-1"></i><i class="rift-tile" style="--x:71%;--y:48%;--w:6vw;--tone:#ffdd49;--flip:1"></i><i class="rift-tile" style="--x:6%;--y:71%;--w:8vw;--tone:#518aff;--flip:-1"></i><i class="rift-tile" style="--x:89%;--y:82%;--w:11vw;--tone:#ff55c6;--flip:1"></i><i class="rift-tile" style="--x:31%;--y:8%;--w:4vw;--tone:#ffdd49;--flip:-1"></i><i class="rift-tile" style="--x:43%;--y:91%;--w:6vw;--tone:#63ff7e;--flip:1"></i></div><div class="patrol walker"></div><div class="patrol drone"></div></div>
 <div class="ripple-layer" aria-hidden="true"></div>
 <script>
 const filter = document.querySelector(".filter");
@@ -280,44 +284,96 @@ addEventListener("pointermove", event => {
   rippleLayer.append(ripple);
 }, { passive: true });
 
-/* Two pixel poses give each original robot a distinct gait or rotor beat. */
-const robotPalette = {
-  k: "#111425", b: "#455675", s: "#aebfd4", w: "#fff2df",
-  r: "#ef355a", d: "#9a2247", c: "#61f6ff", t: "#27839c"
-};
-function drawPatrol(type, body, poses) {
-  const patrol = document.querySelector(".patrol." + type);
-  poses.forEach((pose, index) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 24;
-    canvas.className = index === 0 ? "pose-a" : "pose-b";
-    const pen = canvas.getContext("2d");
-    if (!pen) return;
-    const sprite = [...body, ...pose];
-    const yOffset = Math.floor((24 - sprite.length) / 2);
-    sprite.forEach((line, y) => {
-      [...line].forEach((pixel, x) => {
-        if (!robotPalette[pixel]) return;
-        pen.fillStyle = robotPalette[pixel];
-        pen.fillRect(x, y + yOffset, 1, 1);
-      });
-    });
-    patrol.append(canvas);
-  });
+
+// Render articulated, shaded models in their own small high-DPI canvases.
+function makeModel(kind) {
+  const host = document.querySelector(".patrol." + kind);
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  canvas.width = canvas.height = Math.ceil(144 * scale);
+  host.append(canvas);
+  const p = canvas.getContext("2d");
+  if (!p) return () => {};
+  p.scale(canvas.width / 120, canvas.height / 120);
+  const chrome = ["#f2fbff","#8499ac","#2e4256","#a4b7c7","#344457"];
+  const graphite = ["#8395a4","#465566","#172232","#435266","#17212b"];
+  const armor = ["#ffac97","#cf4954","#6d283c","#bc5362","#492239"];
+  function finish(colors,x,y,w,h) {
+    const g = p.createLinearGradient(x,y,x+w*.6,y+h);
+    colors.forEach((c,i) => g.addColorStop(i/(colors.length-1),c));
+    p.fillStyle = g; p.fill(); p.strokeStyle="#142131";p.lineWidth=.9;p.stroke();
+  }
+  function plate(points,colors) {
+    p.beginPath();p.moveTo(...points[0]);points.slice(1).forEach(pt=>p.lineTo(...pt));p.closePath();
+    const xs=points.map(pt=>pt[0]),ys=points.map(pt=>pt[1]);
+    finish(colors,Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+  }
+  function oval(x,y,rx,ry,colors){
+    p.beginPath();p.ellipse(x,y,rx,ry,0,0,Math.PI*2);finish(colors,x-rx,y-ry,rx*2,ry*2);
+  }
+  function bar(x,y,X,Y,width,color){
+    p.beginPath();p.moveTo(x,y);p.lineTo(X,Y);p.strokeStyle=color;p.lineWidth=width;p.lineCap="round";p.stroke();
+  }
+  function limb(x,y,len,angle,w,colors){
+    p.translate(x,y);p.rotate(angle);
+    plate([[-w*.5,0],[w*.45,1],[w*.62,len*.32],[w*.25,len],[-w*.32,len]],colors);
+    bar(-w*.22,4,-w*.13,len-3,1,"#d4e0e8");oval(0,len,3,3,graphite);
+  }
+  function leg(phase,back){
+    p.save();const angle=Math.sin(phase)*.48;
+    limb(back?51:58,65,18,angle,10,back?graphite:chrome);
+    limb(0,18,20,-.14-Math.max(0,Math.cos(phase))*.76,8,graphite);
+    plate([[-4,18],[3,18],[10,21],[9,24],[-5,24]],chrome);p.restore();
+  }
+  function arm(phase,back){
+    p.save();limb(back?49:59,38,15,-Math.sin(phase)*.47,8,back?graphite:armor);
+    limb(0,15,13,-.44,7,chrome);oval(1,15,3.5,4,graphite);p.restore();
+  }
+  function walker(t){
+    const phase=t*5.1;
+    p.translate(0,Math.cos(phase*2)*1.4);
+    leg(phase+Math.PI,true);arm(phase+Math.PI,true);
+    plate([[46,34],[56,30],[68,35],[65,48],[59,55],[47,51],[43,41]],chrome);
+    plate([[48,34],[57,32],[66,36],[61,43],[51,42]],armor);
+    for(let i=0;i<3;i++)bar(49,51+i*3,59,53+i*3,2.5,"#728896");
+    plate([[47,60],[59,59],[64,64],[59,70],[49,68]],graphite);
+    leg(phase,false);arm(phase,false);
+    p.save();p.translate(57,30);p.rotate(.08*Math.sin(t*1.8));
+    plate([[-8,-12],[-2,-16],[7,-14],[11,-8],[10,-1],[4,2],[-5,-1],[-9,-6]],chrome);
+    plate([[-4,-10],[10,-10],[11,-6],[1,-4],[-5,-6]],graphite);
+    bar(1,-7,9,-8,2,"#66f5ff");oval(-6,-6,2.3,3,graphite);p.restore();
+  }
+  function drone(t){
+    p.translate(0,Math.sin(t*2.7)*2);
+    for(const [x,y] of [[26,43],[91,41],[16,57],[101,56]]){
+      bar(58,55,x,y+3,5,"#394c62");bar(58,53,x,y,1.3,"#c0d6e5");
+      oval(x,y,5,5,chrome);
+      p.fillStyle="rgba(120,223,255,.20)";p.beginPath();p.ellipse(x,y-4,17,3,0,0,Math.PI*2);p.fill();
+      const blade=Math.cos(t*21+x);bar(x-blade*15,y-4,x+blade*15,y-4.8,1.7,"#b6d5e5");
+    }
+    plate([[36,51],[47,40],[69,39],[82,49],[77,60],[61,66],[44,61]],chrome);
+    plate([[42,50],[51,42],[66,41],[72,46],[62,51]],armor);
+    for(let j=0;j<3;j++)bar(67+j*3,53,69+j*3,50,1.4,"#152637");
+    for(const x of [44,72]){bar(x,61,x-4,73,2.8,"#a3b4c2");bar(x-8,74,x,74,2.4,"#344353");}
+    p.save();p.translate(55,64);p.rotate(.22*Math.sin(t*1.7));oval(0,0,8,6,graphite);oval(-2,1,4,3,chrome);oval(-2,1,2.5,2.3,["#efffff","#5affff","#1787b0"]);p.restore();
+  }
+  const paint=kind==="walker"?walker:drone;
+  return time=>{p.clearRect(0,0,120,120);p.save();paint(time);p.restore();};
 }
-drawPatrol("walker", [
-  "..........cc", ".........bk", ".......kssssk", "......ksbbrrsk",
-  "......kbbkcccck", ".......kbbsssk", "........kbbk",
-  "....krrkssrrssk", "...krddkbrwrrsbk", "...kdbkkbbcrbkssk",
-  "....kk.skbbbk.kssk", "......ksbksssk.kk", ".......kbbbk"
-], [
-  ["......kssk.bbk",".....kbbk...ssk","....kssk....kbk","....kbb....kbssk","...ksssk...kkkkk"],
-  [".......ksbkssk","........kbbbk",".......ksskkbk",".......kbk..kssk","......ksssk..kkk"]
-]);
-drawPatrol("drone", [], [
-  ["..ccccccc......ccccccc",".....sk...........sk","....kbbk..krrk..kbbk",".....kbkkssrrsskkbk",".......kbbssssbbk",".......ksccccccsk","........kbbrrbbk",".......ksk.kk.ksk",".......tc.....ct"],
-  ["....cccc.........cccc",".....sk...........sk","....kbbk..krrk..kbbk",".....kbkkssrrsskkbk",".......kbbssssbbk",".......ksccccccsk","........kbbrrbbk",".......ksk.kk.ksk",".......cc.....cc",".......t.......t"]
-]);
+const renderModels=[makeModel("walker"),makeModel("drone")];
+let modelFrame=0,lastPaint=-100;
+function animateModels(time){
+  if(time-lastPaint>=1000/30){renderModels.forEach(render=>render(time/1000));lastPaint=time;}
+  modelFrame=requestAnimationFrame(animateModels);
+}
+function syncModels(){
+  cancelAnimationFrame(modelFrame);
+  if(!document.hidden && motionEnabled())modelFrame=requestAnimationFrame(animateModels);
+}
+document.addEventListener("visibilitychange",syncModels);
+prefersReducedMotion.addEventListener("change",syncModels);
+motion.addEventListener("click",syncModels);
+syncModels();
 </script>
 </body>
 </html>
