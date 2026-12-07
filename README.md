@@ -1,79 +1,73 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:09001f,35:172554,70:0f766e,100:020617&height=220&section=header&text=JAI%20SHREE&fontSize=58&fontColor=ffffff&fontAlignY=38&desc=Cybersecurity%20%7C%20AI%20%7C%20VAPT%20%7C%20Security%20Research&descAlignY=62&descSize=17&animation=twinkling" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:172554,100:0f766e&height=205&section=header&text=JAI%20SHREE&fontSize=56&fontColor=ffffff&fontAlignY=40" width="100%" alt="Jai Shree" />
 
-<a href="https://github.com/jaishree-1"><img src="https://readme-typing-svg.demolab.com?font=Space+Mono&size=20&duration=2800&pause=900&color=36E0D1&center=true&vCenter=true&width=720&lines=Threats+are+signals.+I+turn+them+into+defense.;Building+secure+systems+with+Python+%2B+AI.;VAPT+%7C+Threat+Intelligence+%7C+Automation" alt="Typing introduction" /></a>
+**Co-Founder at Hex Security · VAPT · Cyber Threat Intelligence · AI Security**
 
-<img src="https://img.shields.io/badge/FOCUS-CYBERSECURITY-36e0d1?style=for-the-badge&labelColor=070b16" /> <img src="https://img.shields.io/badge/BUILDING-AI%20SECURITY-a77cff?style=for-the-badge&labelColor=070b16" /> <img src="https://img.shields.io/badge/MODE-POD%201-4d8dff?style=for-the-badge&labelColor=070b16" />
-
-</div>
-
-## ◈ About me
-
-I am a **Computer Science student and cybersecurity enthusiast** exploring how automation and AI can make security operations faster, clearer, and more reliable. My work is centered on practical security engineering: inspecting attack surfaces, understanding malware behavior, and turning noisy signals into useful intelligence.
-
-- 🔐 Learning: **VAPT, threat intelligence, secure application design**
-- 🤖 Building: **Python automation and AI-assisted security workflows**
-- 🧪 Practicing: **Linux, web security, reconnaissance, incident analysis**
-- 🎯 Goal: **design security tools that are useful in real operations**
-
-## ◈ Security command center
-
-<div align="center">
-<table><tr><td align="center" width="33%"><img src="https://img.icons8.com/fluency/96/security-checked.png" width="52"/><br/><b>DEFENSE</b><br/><sub>VAPT · Web Security · Hardening</sub></td><td align="center" width="33%"><img src="https://img.icons8.com/fluency/96/artificial-intelligence.png" width="52"/><br/><b>INTELLIGENCE</b><br/><sub>AI · ML · Threat Analysis</sub></td><td align="center" width="33%"><img src="https://img.icons8.com/fluency/96/radar.png" width="52"/><br/><b>VISIBILITY</b><br/><sub>CTI · IOCs · Monitoring</sub></td></tr></table>
-</div>
-
-## ◈ Tech stack
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=python,linux,bash,git,github,fastapi,flask,opencv,tensorflow,sqlite,docker,vscode&perline=6" alt="Technology stack" />
-</div>
-
-## ◈ Current mission
-
-| Area | What I am exploring |
-|---|---|
-| **Cybersecurity** | VAPT methodology, secure APIs, reconnaissance and defensive controls |
-| **Threat Intelligence** | IOC collection, source validation, normalization and enrichment |
-| **AI for Security** | Detection assistance, classification, automation and analyst workflows |
-| **Engineering** | Python services, dashboards, testing and reproducible tooling |
-
-## ◈ Featured build direction
-
-> **Build secure. Think adversarial. Automate responsibly.**
->
-> My portfolio is moving toward security utilities that combine clean data pipelines, explainable analysis, and useful operator dashboards.
-
-## ◈ GitHub telemetry
-
-<div align="center">
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=jaishree-1&show_icons=true&hide_border=true&bg_color=070b16&title_color=36e0d1&icon_color=a77cff&text_color=d6e6f7&ring_color=36e0d1" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jaishree-1&layout=compact&hide_border=true&bg_color=070b16&title_color=36e0d1&text_color=d6e6f7" />
-</div>
-
-<div align="center">
-<img src="https://streak-stats.demolab.com?user=jaishree-1&theme=transparent&hide_border=true&ring=36e0d1&fire=a77cff&currStreakLabel=36e0d1&sideLabels=d6e6f7&dates=7f94ad" />
-</div>
-
-## ◈ Contribution signal
-
-<div align="center">
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" />
-
-[![Contribution Snake](https://raw.githubusercontent.com/jaishree-1/jaishree-1/output/github-contribution-grid-snake-dark.svg)](https://github.com/jaishree-1)
-</div>
-
-## ◈ Connect
-
-<div align="center">
-<a href="https://www.linkedin.com/in/jaishree123"><img src="https://img.shields.io/badge/LinkedIn-Jai%20Shree-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-<a href="https://github.com/jaishree-1"><img src="https://img.shields.io/badge/GitHub-jaishree--1-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-</div>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:172554,100:0f766e&height=110&section=footer&animation=twinkling" width="100%" />
-
-<sub>© JAI SHREE · Security-minded systems, thoughtful automation.</sub>
+[LinkedIn](https://www.linkedin.com/in/jaishree123/) · [Projects](#featured-projects) · [Experience](#experience) · [Credentials](#education-and-credentials)
 
 </div>
+
+## About me
+
+I’m an M.Sc. Computer Science graduate and co-founder of Hex Security. I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My interests include SOC operations, digital forensics and using local AI to support analysts.
+
+**Rajasthan Police Cyber Security Hackathon 2026 finalist** · Team Hex Security, PS01 · [Finalist announcement](https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/)
+
+## Featured projects
+
+### GARUDA ASTRA · Cyber fraud investigation
+An investigation platform for suspicious messages, phishing links, fake loan and investment apps, and fraudulent websites. The workflow brings together evidence intake, AI-assisted analysis, structured findings and reporting.
+
+### HexBounty · Authorized security assessment
+Collaborated on a local AI-assisted assessment workspace with scope management, evidence collection, reporting and audit visibility. The project uses Go, React, TypeScript, PostgreSQL, Docker, Qwen and Ollama. **Public release is on hold while authorization and execution safeguards are strengthened.**  
+[Project overview](https://www.linkedin.com/feed/update/urn:li:activity:7523319690996338688/) · [Release status](https://www.linkedin.com/feed/update/urn:li:activity:7525062215473750016/)
+
+### Dark Web Monitoring · Threat intelligence
+Project work on dark web monitoring for defensive threat intelligence. My related work includes source registration, validation and deduplication for a threat-intelligence source registry.
+
+### Local LLM Security · On-device inference
+Worked with Qwen and Ollama to run model inference locally for security applications. Explored how local models can support analyst workflows while keeping inference data on the host.
+
+## More projects
+
+| Project | Work |
+| --- | --- |
+| **HEX SENTINEL AI** | Interactive prototype for the Rajasthan Police hackathon PS01 problem, focused on scam messages, phishing links and fraudulent apps or sites. |
+| **Threat Intelligence Source Registry** | Contributed to source onboarding, CSV import, URL normalization and duplicate handling. |
+| **DarkTrace** | CyArt team project involving database and SQL work. |
+| **Cybersecurity Quiz** | Individual CyArt web project for cybersecurity awareness and knowledge checks. |
+| **NexoraAI** | Android AI assistant prototype built with Jetpack Compose, Gemini and voice input. |
+| **NexoraAI Security Workbench** | Desktop prototype for authorized assessment work, with tool readiness checks and terminal activity visibility. |
+| **Veilwatch** | Flutter CCTV management prototype with multi-camera layouts, recording playback screens and demo security alerts. |
+
+## Experience
+
+| Role | Organization |
+| --- | --- |
+| Co-Founder · Nov 2026–Present | Hex Security |
+| VAPT Intern · Four-month internship | CyArt LLP |
+| Data Entry Operator · 2025–Present | National Seeds Corporation Ltd., Central State Farm |
+| Apprentice · 2024–2025 | National Seeds Corporation Ltd., Central State Farm |
+| JSA / Computer Operator · 2022–2024 | Jawahar Navodaya School |
+| Computer Operator · 2021–2022 | Harsh Convent School |
+| Computer Operator · 2019–2021 | Madan Institute |
+
+## Skills
+
+| Area | Skills |
+| --- | --- |
+| Security | VAPT, web security testing, OSINT, threat intelligence, digital forensics and SOC fundamentals |
+| AI | Local LLMs, Qwen, Ollama, prompt engineering and LLM security |
+| Development | Python, SQL, C++, PHP, HTML, CSS, JavaScript and Android development |
+| Systems | Linux, Windows, networking, Git and Docker |
+
+## Education and credentials
+
+- **M.Sc. in Computer Science**, Maharaja Ganga Singh University · 2026
+- **Certified LLM Security Expert (CLLMSE)**, Red Team Leaders
+- **Ethical Hacking Essentials (EHE)**, EC-Council
+- **Computer Operator and Programming Assistant (COPA)**, ITI · 2022
+- **RS-CIT**, Vardhman Mahaveer Open University · 2018
+
+[Connect with me on LinkedIn](https://www.linkedin.com/in/jaishree123/)
