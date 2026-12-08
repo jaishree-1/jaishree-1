@@ -46,7 +46,7 @@ Worked with Qwen and Ollama to run model inference locally for security applicat
 | Role | Organization |
 | --- | --- |
 | Co-Founder · Nov 2026–Present | Hex Security |
-| VAPT Intern · Four-month internship | CyArt LLP |
+| VAPT Intern · Aug 2026–Present | CyArt LLP |
 | Data Entry Operator · 2025–Present | National Seeds Corporation Ltd., Central State Farm |
 | Apprentice · 2024–2025 | National Seeds Corporation Ltd., Central State Farm |
 | JSA / Computer Operator · 2022–2024 | Jawahar Navodaya School |
