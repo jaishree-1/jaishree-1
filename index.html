@@ -1,584 +1,303 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="entrance-active">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Jai Shree, co-founder of Hex Security. Portfolio covering cyber fraud investigation, threat intelligence, VAPT and local AI.">
-<title>Jai Shree — Cybersecurity Portfolio</title>
-<style>
-:root{color-scheme:dark;--bg:#090e17;--panel:#101827;--line:#27394b;--ink:#eff8ff;--muted:#a6b9ca;--accent:#70f3d6;--violet:#bdacff;--mono:ui-monospace,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.25em}a:hover{color:white}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--violet);outline-offset:5px}[hidden]{display:none!important}
-.wrap{width:min(1200px,calc(100% - 3rem));margin:auto}.mono,nav,.filter,label{font:600 .76rem/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase}.mono{color:var(--accent)}.skip{position:absolute;left:1rem;top:-5rem;z-index:5;background:var(--bg);padding:1rem}.skip:focus{top:1rem}
-header{background:#090e17f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}.brand{display:flex;align-items:center;gap:.8rem;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.08em}.mark{display:grid;place-items:center;width:42px;aspect-ratio:1;background:#142b30;color:var(--accent);border:1px solid #3f7c76;font:800 1rem var(--mono)}nav{display:flex;gap:clamp(.6rem,3vw,2.4rem)}nav a{color:var(--muted);text-decoration:none}
-.hero{overflow:hidden;background:radial-gradient(ellipse at 80% 35%,#162f40 0%,transparent 50%),radial-gradient(ellipse at 98% 90%,#211931,transparent 40%),var(--bg);border-bottom:1px solid var(--line)}.hero-grid{min-height:625px;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center;padding-block:5rem}.hero h1{font-weight:900;letter-spacing:-.09em;font-size:clamp(4.6rem,11vw,10rem);line-height:.83;margin:.24em 0}.hero h1 span{color:var(--accent);display:block}.hero p:not(.mono){max-width:47ch;color:var(--muted);font-size:1.12rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
-.cta,.key,.filter button{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid var(--line);background:#101827;color:var(--ink);text-decoration:none;font:700 .8rem/1.4 var(--mono)}.cta{padding:.9rem 1.2rem}.cta.primary,.filter button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#091b1d}.cta.primary:hover,.filter button:hover{background:white;color:#091b1d}
-.instrument{display:grid;align-content:space-between;min-height:375px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #47707c;padding:1.35rem;background:linear-gradient(#60c7bb10 1px,transparent 1px),linear-gradient(90deg,#60c7bb10 1px,transparent 1px),#0b1622;background-size:24px 24px;box-shadow:15px 15px 0 #86b9ff0b}.instrument::after{content:"";position:absolute;inset:12px;border:1px solid #82e6da25;pointer-events:none}.rings{display:grid;place-items:center;width:min(78%,310px);aspect-ratio:1;justify-self:center;position:relative;border:1px solid #72e6d873;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22%,#88ead13c 22.5% 23%,transparent 23.5% 25%),linear-gradient(135deg,#78efd519,transparent 55%)}.rings::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0deg 315deg,#70f3d650 360deg);animation:sweep 12s linear infinite}.rings b{z-index:1;color:var(--ink);font:900 clamp(3rem,8vw,5rem) var(--mono);text-shadow:0 0 35px #70f3d680}.instrument p{margin:.25rem 0}.instrument a{font-size:.85rem}.paused .rings::before{animation-play-state:paused}@keyframes sweep{to{transform:rotate(360deg)}}
-section.content{padding-block:4.5rem;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.065em;line-height:1;margin:.25em 0 .45em}h3{line-height:1.18;font-size:1.4rem;margin:.6em 0}.intro{color:var(--muted);max-width:65ch}.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}.filter button{padding:.55rem .85rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{position:relative;background:linear-gradient(140deg,#18303b 0%,var(--panel) 45%);padding:1.45rem;border:1px solid var(--line);border-top:2px solid #487888;min-height:225px}.card:nth-child(2n){background:linear-gradient(140deg,#28243e 0%,var(--panel) 45%);border-top-color:#766da8}.card p,.rows small{color:var(--muted)}.card strong{color:var(--violet);font-size:.85rem}.card a{font-size:.9rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.rows{padding:0;list-style:none}.rows li{border-top:1px solid var(--line);padding:.85rem 0}.rows small{display:block}.footer{padding:2.5rem 0;display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);justify-content:space-between}dialog{background:var(--panel);color:var(--ink);width:min(450px,calc(100% - 2rem));border:1px solid var(--line);padding:1.5rem}dialog::backdrop{background:#000a}dialog ul{display:grid;gap:.75rem;padding-left:1.5rem}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-@media(max-width:900px){.hero-grid{gap:1.5rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:670px){.wrap{width:calc(100% - 2rem)}.bar{min-height:64px}nav{display:none}.hero-grid,.split,.cards{grid-template-columns:1fr}.hero-grid{padding-block:3rem}.instrument{min-height:340px}section.content{padding-block:3rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rings::before{animation:none}}
-
-:root{--bg:#0b0716;--panel:#171027;--line:#3e2c58;--ink:#faf5ff;--muted:#c4b4d3;--accent:#70f9ff;--violet:#f2a4ff}
-body{background:radial-gradient(ellipse at 85% 42%,#29113e 0%,transparent 55%),var(--bg);overflow-x:clip}
-header{background:#11091deF;backdrop-filter:blur(14px)}
-.mark{background:#251236;border-color:#754bad}
-.hero{position:relative;background:radial-gradient(ellipse at 81% 54%,#42216b,transparent 45%),radial-gradient(ellipse at 3% 0%,#2c1648,transparent 56%),var(--bg)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#bd8fff18 1px,transparent 1px),linear-gradient(90deg,#bd8fff18 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent 20%,#000)}
-.hero-grid{position:relative}
-.hero h1{font-size:clamp(4.3rem,10vw,9rem);letter-spacing:-.075em}
-.hero h1 .name-line{position:relative;width:max-content;max-width:100%;color:#fff0fc;text-shadow:0 1px #eba2f5,0 2px #b56ee5,0 3px #9953c9,0 4px #7040a0,0 5px #512a78,0 7px 1px #32174c,0 13px 27px #06030e}
-.hero h1 .name-line + .name-line{color:#94fbff;text-shadow:0 1px #6ee3ff,0 2px #3cb2e8,0 3px #1e8ebc,0 4px #236ea7,0 5px #28446f,0 7px 1px #242449,0 13px 27px #06030e}
-
-
-
-.instrument{min-height:405px;border-color:#7857a3;background:linear-gradient(#a67bde1c 1px,transparent 1px),linear-gradient(90deg,#a67bde1c 1px,transparent 1px),radial-gradient(ellipse at 50% 45%,#372054,#130d22 70%);background-size:28px 28px,28px 28px,auto;box-shadow:0 25px 80px #06030d8f,inset 0 0 35px #ae5cff1f;border-radius:22px}
-.instrument::after{border-color:#ba8aff3b;border-radius:14px}
-.rings{width:min(84%,270px);border-color:#bca8ff62;perspective:650px;background:repeating-radial-gradient(circle,transparent 0 22%,#bf8fff38 22.5% 23%,transparent 23.5% 25%);box-shadow:0 0 28px #9260ed44}
-.rings::before{background:conic-gradient(transparent 0deg 315deg,#6ff6ff54 360deg)}
-.orbit-scene{display:grid;place-items:center;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--core-x,0deg)) rotateY(var(--core-y,0deg))}
-.orbit-rotor{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;animation:core-spin 16s linear infinite}
-.orbit{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;border:1px solid #82faff;box-shadow:0 0 12px #70f9ff80,inset 0 0 12px #70f9ff48;transform:rotateX(66deg)}
-.orbit:nth-child(2){transform:rotateY(65deg) rotateX(-24deg);border-color:#ef9cff;box-shadow:0 0 12px #df8bff99}
-.orbit:nth-child(3){transform:rotateY(-58deg) rotateX(-38deg);border-color:#bd9aff;box-shadow:0 0 12px #ad86ff99}
-.orbit::after{content:"";position:absolute;top:0;left:48%;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 13px 4px var(--accent)}
-.core-emblem{display:grid;place-items:center;width:45%;aspect-ratio:1;transform:translateZ(18px);clip-path:polygon(50% 0,93% 23%,93% 76%,50% 100%,7% 76%,7% 23%);background:linear-gradient(145deg,#8cfaff,#9a67ee 52%,#271844)}
-.core-emblem b{display:grid;place-items:center;width:95%;height:95%;clip-path:inherit;background:linear-gradient(145deg,#4d337c,#160e26 64%);font-size:clamp(2rem,6vw,4rem)}
-@keyframes core-spin{from{transform:rotateY(0deg) rotateZ(-15deg)}to{transform:rotateY(360deg) rotateZ(-15deg)}}
-.cta,.key,.filter button{background:#211633;border-color:#574074;border-radius:7px}
-.card,.card:nth-child(2n){background:radial-gradient(ellipse at top left,#392154,transparent 75%),var(--panel);border-color:#654586;border-radius:14px;transition:border-color 180ms,box-shadow 180ms,transform 180ms}
-.card:nth-child(2n){background:radial-gradient(ellipse at top left,#1a4055,transparent 75%),var(--panel)}
-.card:hover,.card:focus-within{border-color:var(--accent);box-shadow:0 16px 35px #03020a80}
-@media(hover:hover) and (pointer:fine){.card:hover{transform:perspective(800px) translateY(-5px) rotateX(3deg)}}
-.scroll-item{translate:var(--scroll-x,0px) 0}
-.scroll-item:focus-within{translate:0 0}
-@media(prefers-reduced-motion:reduce){.scroll-item{translate:0 0}}
-.paused .orbit-rotor,.paused .name-line::after{animation:none}
-.paused .card{transition:none;transform:none}
-@media(max-width:670px){.instrument{min-height:350px}.hero h1{font-size:clamp(4rem,15vw,6.2rem)}}
-@media(prefers-reduced-motion:reduce){.orbit-rotor,.name-line::after{animation:none}.card,.card:hover{transform:none;transition:none}}
-
-/* Comic-print palette and dimensional artwork */
-:root{--bg:#080b17;--panel:#101526;--line:#363d58;--ink:#fff6e7;--muted:#c6ccde;--accent:#66f6ff;--violet:#ff849a;--red:#ff375e}
-body{background:var(--bg)}
-header{background:#090c18f5;border-bottom-color:#38405a}
-.mark{color:var(--ink);background:#b61f40;border:2px solid var(--ink);box-shadow:3px 3px 0 #237383;transform:skew(-6deg)}
-.hero{isolation:isolate;background:radial-gradient(ellipse at 87% 45%,#253358,transparent 53%),linear-gradient(112deg,#130e1d,#101423 68%,#17132a)}
-.hero::before{background:radial-gradient(circle,#fa3c644a 1.3px,transparent 1.6px);background-size:7px 7px;mask-image:linear-gradient(110deg,#000,transparent 52%,#000)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(123deg,transparent 0 20px,#ff395b20 21px 23px,transparent 24px 39px);clip-path:polygon(0 78%,28% 100%,0 100%)}
-.hero h1{font-style:italic;line-height:.88;letter-spacing:-.08em}
-.hero h1 .name-line,.hero h1 .name-line + .name-line{color:#fff3df;text-shadow:2px 2px 0 #111528,4px 4px 0 #e8395a,6px 6px 0 #a61d44,8px 8px 0 #482039,10px 10px 0 #12172b}
-.hero h1 .name-line + .name-line{color:var(--red);text-shadow:1px 1px #ffb5b3,3px 3px #331128,5px 5px #161629,7px 7px #48c7d5,9px 9px #11182b}
-
-
-
-
-
-.instrument{border:2px solid #ebe3db;border-radius:2px;background:radial-gradient(circle,#41cdd348 1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(ellipse at 50% 46%,#3a2646,#13182b 60%,#0c1020);box-shadow:6px 6px #091021,8px 8px #ef3a60}
-.instrument::after{border:1px solid #f16e7866;border-radius:0;inset:9px}.instrument .mono,.instrument strong,.instrument a{position:relative;z-index:1}
-.rings{border:2px solid #fb507e;box-shadow:2px 0 0 #64f9ff,-4px 1px 0 #ac234f,0 0 35px #ff2c6c38;background:repeating-radial-gradient(circle,transparent 0 19%,#4ef4ff45 20%,transparent 21% 25%)}
-.rings::before{background:conic-gradient(transparent 0deg 324deg,#ff395c88)}
-.core-emblem{background:conic-gradient(from 35deg,#fff3d9,#ff3b61,#502145,#50ecf8,#fff3d9)}
-.core-emblem b{background:linear-gradient(135deg,#b62447,#391a35 51%,#10192e 52%);color:#fff2df;text-shadow:3px 2px #cb3254,-2px -1px #48c9d4;font-style:italic}
-.shard{position:absolute;width:23%;aspect-ratio:.72;top:3%;right:-4%;transform:translateZ(32px) rotate(24deg);clip-path:polygon(48% 0,100% 54%,58% 100%,0 48%);background:conic-gradient(from 0deg at 51% 51%,#ffb1b7 0 25%,#cc254f 25% 48%,#601538 48% 75%,#ff5177 75%);animation:shard-float 5s ease-in-out infinite alternate}
-.shard.small{width:13%;top:69%;right:92%;filter:hue-rotate(163deg);animation-delay:-3s}
-@keyframes shard-float{to{transform:translate3d(2px,-10px,48px) rotate(37deg)}}
-.cta,.key,.filter button{background:#171e31;border-color:#4a536b;border-radius:2px}
-.cta.primary,.filter button[aria-pressed=true]{background:#71f5ff;color:#101521;box-shadow:3px 3px 0 #aa264a}
-.card,.card:nth-child(2n){border:1px solid #444c65;border-top:3px solid var(--red);border-radius:3px;box-shadow:4px 4px #040711;background:linear-gradient(140deg,#251b30,var(--panel) 57%)}
-.card:nth-child(2n){border-top-color:var(--accent);background:linear-gradient(140deg,#172d3b,var(--panel) 57%)}
-.card::after{content:"";position:absolute;right:0;top:0;width:5rem;height:3rem;background:radial-gradient(#929fbe5c 1px,transparent 1.3px) 0 0/5px 5px;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
-.scroll-item{opacity:var(--scroll-opacity,1)}
-.scroll-item:focus-within{opacity:1}
-.paused .name-line::before,.paused .name-line::after,.paused .shard{animation:none}
-@media(prefers-reduced-motion:reduce){.name-line::before,.name-line::after,.shard{animation:none}.scroll-item{opacity:1}}
-
-
-.fx-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;contain:strict}
-
-/* Nested items respond independently, including text inside project cards. */
-@media (any-hover:hover) and (prefers-reduced-motion:no-preference){
-  body:not(.paused) [data-hover-glitch]:hover:not(:has([data-hover-glitch]:hover)){
-    animation:local-type-glitch 1s steps(1,end) infinite;
-  }
-  body:not(.paused) [data-hover-glitch="surface"]:hover:not(:has([data-hover-glitch]:hover)){
-    animation-name:local-edge-glitch;
-  }
-}
-@keyframes local-type-glitch{
-  0%,35%,100%{filter:none}
-  5%,19%{filter:drop-shadow(-1.5px 0 #569aa8) drop-shadow(1px 0 #aa6173)}
-  12%,27%{filter:drop-shadow(1px -.5px #82a9b4)}
-}
-@keyframes local-edge-glitch{
-  0%,38%,100%{filter:none}
-  5%,22%{filter:contrast(1.13) drop-shadow(2px 0 #54838e)}
-  15%,30%{filter:contrast(1.05) drop-shadow(-1px 1px #9f6574)}
-}
-.patrol{position:absolute;left:0;top:0;width:clamp(63px,6.6vw,103px);aspect-ratio:1;pointer-events:none;will-change:transform}
-.patrol canvas{width:100%;height:100%;display:block;pointer-events:auto;cursor:grab;touch-action:none;clip-path:var(--hit,ellipse(30% 45% at 49% 53%));filter:drop-shadow(1px 2px 2px #030710aa)}
-.patrol.air{--hit:ellipse(48% 26% at 50% 50%)}
-.patrol.satellite{--hit:ellipse(49% 41% at 50% 49%)}
-.patrol.held canvas{cursor:grabbing}
-.paused .fx-stage{display:none}
-.paused main h2,.paused .card h3{animation:none}
-@media(prefers-reduced-motion:reduce){.fx-stage{display:none}main h2,.card h3{animation:none}.hero .name-line::before,.hero .name-line::after{animation:none}}
-
-
-.energy-bolt{position:absolute;left:0;top:0;width:30px;height:3px;pointer-events:none;border-radius:100%;background:linear-gradient(90deg,transparent,#ffe1ad88 66%,#fff4d1);transform-origin:100% 50%}
-.energy-bolt::after{content:"";position:absolute;right:0;top:-1.5px;width:10px;height:6px;border-radius:35% 75% 70% 35%;background:linear-gradient(#fff8d9,#dfb16a 46%,#805b37 84%,#dfb177);box-shadow:-2px 0 4px #f3c786}
-.muzzle,.impact{position:absolute;pointer-events:none;width:30px;height:20px;margin:-10px -15px;background:radial-gradient(ellipse,#fff6d4 18%,#ffc977 45%,#db8842 72%);clip-path:polygon(0 48%,35% 34%,20% 2%,62% 33%,98% 4%,77% 45%,100% 59%,69% 63%,84% 98%,41% 70%,18% 86%,28% 60%);animation:flash-out 180ms ease-out both}
-.impact{background:repeating-conic-gradient(from 12deg,#ffdf99 0deg 5deg,transparent 7deg 44deg);clip-path:none;border-radius:50%;mask-image:radial-gradient(transparent 17%,black 24%,black 52%,transparent 70%);animation-duration:420ms}
-@keyframes flash-out{from{scale:.45;opacity:.95}to{scale:1.6;opacity:0}}
-
-.patrol.shielded::after{content:"";position:absolute;inset:16% 8%;border:1px solid #a8f5ff;border-radius:50%;box-shadow:inset 0 0 9px #81cbdc80;animation:shield-ring .4s ease-out both;pointer-events:none}
-@keyframes shield-ring{from{opacity:.95;scale:.64}to{opacity:0;scale:1.1}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a12">
+  <meta name="description" content="Jai Shree, cybersecurity consultant focused on VAPT, red teaming, threat intelligence, and AI-assisted security research.">
+  <title>Jai Shree | Cybersecurity Consultant</title>
+  <link rel="canonical" href="https://jaishree-1.github.io/jaishree-1/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jai Shree | Cybersecurity Consultant">
+  <meta property="og:description" content="Explore my cybersecurity projects in VAPT, threat intelligence, and AI-assisted security research.">
+  <meta property="og:url" content="https://jaishree-1.github.io/jaishree-1/">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="royal.css">
+  <script defer src="scripts/vendor/gsap.min.js"></script>
+  <script defer src="scripts/vendor/MotionPathPlugin.min.js"></script>
+  <script defer src="scripts/site.js"></script>
+  <script defer src="scripts/crystal.js"></script>
+  <script defer src="scripts/royal-motion.js"></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a class="brand" href="#top"><span class="mark" aria-hidden="true">JS</span>JAI SHREE</a>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Connect</a></nav>
-<button type="button" class="key" data-command hidden>Menu <span aria-hidden="true">&nbsp;⌘K</span></button>
-</div></header>
-<main id="main">
-<div class="hero"><div class="wrap hero-grid">
-<div><p class="mono">Cybersecurity portfolio / Rajasthan, India</p><h1><span class="name-line">JAI</span> <span class="name-line">SHREE</span></h1><p class="mono">Co-Founder, Hex Security</p><p>I build and contribute to tools for cyber fraud investigation, threat intelligence and authorized security assessment. My work also explores local AI for analyst workflows.</p>
-<div class="actions"><a class="cta primary" href="#projects">Explore projects ↘</a><a class="cta" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a></div></div>
-<aside class="instrument" aria-label="Hackathon recognition"><p class="mono">Threat Intelligence / VAPT / Local AI</p><div class="rings" aria-hidden="true"><div class="orbit-scene"><i class="shard"></i><i class="shard small"></i><div class="orbit-rotor"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i></div><div class="core-emblem"><b>JS</b></div></div></div><div><p><strong>Rajasthan Police Hackathon Finalist</strong></p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">2026 · PS01 · Team Hex Security ↗</a></div></aside>
-</div></div>
-<section class="content" id="about"><div class="wrap split"><div><p class="mono">About</p><h2>Security work grounded in evidence.</h2></div><div><p class="intro">I’m an M.Sc. Computer Science graduate and co-founder of Hex Security. I completed a four-month VAPT internship with CyArt LLP. My interests include digital forensics, SOC operations and cybersecurity tools that help analysts review and document findings.</p><p class="mono">OSINT · Python · Linux · SQL · Qwen · Ollama</p></div></div></section>
-<section class="content" id="projects"><div class="wrap"><p class="mono">Project archive</p><h2>Selected work</h2><div class="filter" role="group" aria-label="Filter projects" hidden>
-<button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Defense</button><button type="button" aria-pressed="false">Assessment</button><button type="button" aria-pressed="false">AI</button><button type="button" aria-pressed="false">Applications</button>
-</div><p id="count" class="mono" role="status">11 projects</p><div class="cards"><article class="card" data-category="Defense"><span class="mono">Defense / 01</span><h3>GARUDA ASTRA</h3><strong>Cyber fraud investigation</strong><p>Evidence intake, AI-assisted analysis and structured reporting for suspicious messages, links, apps and sites.</p></article>
-<article class="card" data-category="Assessment"><span class="mono">Assessment / 02</span><h3>HexBounty</h3><strong>Collaborative project · Release on hold</strong><p>Local AI-assisted workspace for authorized security assessment, scope review and audit trails. Public release is on hold while safeguards are strengthened.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525062215473750016/">Project update ↗</a></article>
-<article class="card" data-category="Defense"><span class="mono">Defense / 03</span><h3>Dark Web Monitoring</h3><strong>Threat intelligence research</strong><p>Defensive monitoring project focused on threat intelligence.</p></article>
-<article class="card" data-category="AI"><span class="mono">AI / 04</span><h3>Local LLM Security</h3><strong>Private inference</strong><p>Worked with Qwen and Ollama to run local inference for security workflows.</p></article>
-<article class="card" data-category="Defense"><span class="mono">Defense / 05</span><h3>HEX SENTINEL AI</h3><strong>Hackathon prototype</strong><p>Interactive prototype for the Rajasthan Police PS01 challenge on scams, phishing and fraudulent apps.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">Project update ↗</a></article>
-<article class="card" data-category="Defense"><span class="mono">Defense / 06</span><h3>Threat Intelligence Source Registry</h3><strong>Data engineering</strong><p>Contributed to source onboarding, CSV import, URL normalization and duplicate handling.</p></article>
-<article class="card" data-category="Defense"><span class="mono">Defense / 07</span><h3>DarkTrace</h3><strong>CyArt team project</strong><p>Database and SQL work for a team project during the CyArt internship.</p></article>
-<article class="card" data-category="Applications"><span class="mono">Applications / 08</span><h3>Cybersecurity Quiz</h3><strong>CyArt individual project</strong><p>A web quiz for cybersecurity awareness and knowledge checks.</p></article>
-<article class="card" data-category="AI"><span class="mono">AI / 09</span><h3>NexoraAI</h3><strong>Android prototype</strong><p>An AI assistant built with Jetpack Compose, Gemini and voice input.</p></article>
-<article class="card" data-category="Assessment"><span class="mono">Assessment / 10</span><h3>NexoraAI Security Workbench</h3><strong>Desktop prototype</strong><p>Tool readiness checks and execution visibility for authorized assessment work.</p></article>
-<article class="card" data-category="Applications"><span class="mono">Applications / 11</span><h3>Veilwatch</h3><strong>Flutter prototype</strong><p>CCTV management interface with multi-camera layouts, recording playback screens and demo alerts.</p></article></div></div></section>
-<section class="content" id="experience"><div class="wrap split">
-<div><p class="mono">Experience</p><h2>Professional work</h2><ul class="rows"><li><strong>Co-Founder</strong><small>Hex Security · Nov 2026–Present</small></li><li><strong>VAPT Intern</strong><small>CyArt LLP · Four-month internship</small></li><li><strong>Data Entry Operator / Former Apprentice</strong><small>National Seeds Corporation Ltd., Central State Farm · 2024–Present</small></li><li><strong>JSA / Computer Operator</strong><small>Jawahar Navodaya School · 2022–2024</small></li><li><strong>Computer Operator</strong><small>Harsh Convent School · 2021–2022</small></li><li><strong>Computer Operator</strong><small>Madan Institute · 2019–2021</small></li></ul></div>
-<div><p class="mono">Education and credentials</p><h2>Training</h2><ul class="rows"><li><strong>M.Sc. Computer Science</strong><small>Maharaja Ganga Singh University · 2026</small></li><li><strong>Certified LLM Security Expert</strong><small>Red Team Leaders</small></li><li><strong>Ethical Hacking Essentials</strong><small>EC-Council</small></li><li><strong>Computer Operator and Programming Assistant</strong><small>ITI · 2022</small></li><li><strong>RS-CIT</strong><small>Vardhman Mahaveer Open University · 2018</small></li></ul></div>
-</div></section>
-<section class="content" id="contact"><div class="wrap"><p class="mono">Contact</p><h2>Connect with me</h2><div class="actions"><a class="cta primary" href="https://www.linkedin.com/in/jaishree123/">LinkedIn ↗</a><a class="cta" href="https://github.com/jaishree-1">GitHub ↗</a></div></div></section>
-</main>
-<footer class="wrap footer"><span>© Jai Shree</span><button type="button" class="key" id="motion" hidden aria-pressed="false">Pause animation</button><a href="#top">Back to top ↑</a></footer>
-<dialog id="command" aria-labelledby="command-title">
-<form method="dialog" class="dialog-head"><strong id="command-title">Jump to a section</strong><button class="key">Close</button></form>
-<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Connect</a></li></ul>
-</dialog>
-<div class="fx-stage" aria-hidden="true">
-<div class="patrol walker"></div><div class="patrol drone air"></div><div class="patrol rover air"></div><div class="patrol scout air"></div><div class="patrol satellite"></div></div>
-<script>
-const filter = document.querySelector(".filter");
-const buttons = [...filter.querySelectorAll("button")];
-const cards = [...document.querySelectorAll(".card")];
-const count = document.querySelector("#count");
-filter.hidden = false;
-filter.addEventListener("click", (event) => {
-  const chosen = event.target.closest("button");
-  if (!chosen) return;
-  const category = chosen.textContent;
-  buttons.forEach(button => button.setAttribute("aria-pressed", String(button === chosen)));
-  cards.forEach(card => { card.hidden = category !== "All" && card.dataset.category !== category; });
-  const visible = cards.filter(card => !card.hidden).length;
-  count.textContent = visible + (visible === 1 ? " project" : " projects");
-  queueScrollItems();
-});
-const dialog = document.querySelector("#command");
-const command = document.querySelector("[data-command]");
-command.hidden = false;
-command.addEventListener("click", () => dialog.showModal());
-document.addEventListener("keydown", (event) => {
-  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
-  event.preventDefault();
-  if (dialog.open) dialog.close();
-  else dialog.showModal();
-});
-dialog.querySelectorAll("a").forEach(link => link.addEventListener("click", () => dialog.close()));
-const motion = document.querySelector("#motion");
-const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const updateMotionControl = () => { motion.hidden = prefersReducedMotion.matches; };
-updateMotionControl();
-prefersReducedMotion.addEventListener("change", updateMotionControl);
-motion.addEventListener("click", () => {
-  const paused = document.body.classList.toggle("paused");
-  motion.setAttribute("aria-pressed", String(paused));
-  motion.textContent = paused ? "Resume animation" : "Pause animation";
-});
+<body id="home">
+  <span id="top" class="top-anchor" aria-hidden="true"></span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><filter id="royal-crystal-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".65 .18 .17 0 0 .22 .52 .26 0 0 .95 -.13 .18 0 0 0 0 0 1 0"/></filter></defs>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.79-1.34-3.79-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.77 1.03.77 2.08l-.01 3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4 9v11m0-16v.1M9 20V9m0 5a5 5 0 0 1 10 0v6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5m-16 0h5v5"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22c5-3 8-6 8-11V5l-8-3-8 3v6c0 5 3 8 8 11Z"/><path d="m9 12 2 2 4-5"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm-9 10 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6Zm4 3v5l6 3 6-3v-5m4-3v7"/></symbol>
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4m-6 12v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="icon-team" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2Zm14-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 3 4v2"/></symbol>
+  </svg>
 
-const scrollItems = [...document.querySelectorAll(
-  "section.content h2, #about .intro, #projects .filter, #projects .card, #experience .rows li, #contact .actions"
-)];
-scrollItems.forEach(item => item.classList.add("scroll-item"));
-const instrument = document.querySelector(".instrument");
-const scene = document.querySelector(".orbit-scene");
-const pointerMode = matchMedia("(hover: hover) and (pointer: fine)");
-const motionEnabled = () => !prefersReducedMotion.matches && !document.body.classList.contains("paused");
-let scrollFrame = 0;
+  <header class="header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Jai Shree, home"><span class="brand-mark"><img src="assets/monogram.svg" alt="" width="64" height="56"></span><span class="brand-label">Jai Shree<small>Cybersecurity portfolio</small></span></a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" hidden><svg class="icon"><use href="#icon-menu"/></svg></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-tools"><a class="header-social" href="https://github.com/jaishree-1" aria-label="GitHub"><svg class="icon"><use href="#icon-github"/></svg></a><a class="header-social" href="https://www.linkedin.com/in/jaishree123/" aria-label="LinkedIn"><svg class="icon"><use href="#icon-linkedin"/></svg></a><button class="header-resume quick-menu" type="button" data-quick-open title="Control or Command + K" hidden>Menu <kbd aria-hidden="true">⌘ K</kbd></button></div>
+    </div>
+  </header>
 
-function updateScrollItems() {
-  scrollFrame = 0;
-  const enabled = motionEnabled();
-  const viewport = innerHeight;
-  const range = Math.min(innerWidth * .1, 136);
-  // The center reading area stays still. Each viewport edge has its own transition.
-  const positions = scrollItems.map(item => {
-    if (!enabled || item.hidden) return 0;
-    const box = item.getBoundingClientRect();
-    const band = viewport * .27;
-    const enter = Math.max(0, Math.min(1, (box.top - viewport * .73) / band));
-    const leave = Math.max(0, Math.min(1, (viewport * .27 - box.bottom) / band));
-    const edge = enter - leave;
-    return edge * Math.abs(edge) * (3 - 2 * Math.abs(edge));
-  });
-  scrollItems.forEach((item, index) => {
-    const position = positions[index];
-    const direction = index % 2 === 0 ? -1 : 1;
-    item.style.setProperty("--scroll-x", (direction * range * position).toFixed(2) + "px");
-    item.style.setProperty("--scroll-opacity", (1 - .84 * Math.abs(position)).toFixed(3));
-  });
-}
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Cybersecurity consultant</p>
+          <h1 id="hero-title"><span>JAI</span> <strong>SHREE</strong></h1>
+          <p class="hero-specialty">VAPT <span>Red Teaming</span> <span>Threat Intelligence</span> <span>AI Security</span></p>
+          <p class="hero-intro">I build and contribute to tools for cyber fraud investigation, threat intelligence, and authorized security assessment. My research explores how local AI can support security analysts.</p>
+          <div class="actions hero-actions"><a class="button primary magnetic" href="#projects">Explore Projects</a><a class="button secondary magnetic" href="assets/jai-shree-public-resume.pdf" download="Jai_Shree_Cybersecurity_Resume.pdf">Download Résumé <svg class="icon"><use href="#icon-file"/></svg></a></div>
+        </div>
 
-function queueScrollItems() {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollItems);
-}
+        <figure class="hero-art operations-art" data-operations>
+          <div class="operations-scene">
+            <div class="operations-scenery" aria-hidden="true">
+              <img class="operations-map" src="assets/world-map.svg" alt="" width="720" height="344">
+              <svg class="operations-network" viewBox="0 0 720 530" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <defs><filter id="node-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="ops-arc" x2=".8" y2="1"><stop stop-color="#a379ea" stop-opacity=".16"/><stop offset=".51" stop-color="#d5a7ff"/><stop offset="1" stop-color="#9b63ff" stop-opacity=".15"/></linearGradient></defs>
+                <path class="ops-major-arc" d="M86 530C124 267 313 73 664 17" fill="none" stroke="url(#ops-arc)"/>
+                <path class="ops-circuit" d="M36 151h89l23 23h71m258-70h109l35 34h61M40 395h99l41-42h92m186 60h60l44-44h116"/>
+                <path id="ops-long-orbit" class="ops-orbit" d="M116 335c-17-43 73-107 206-151 132-44 254-44 271-1s-74 109-207 153c-132 43-253 42-270-1Z"/>
+                <path id="ops-wide-orbit" class="ops-orbit ops-orbit-wide" d="M69 267c2-36 126-59 286-52 160 7 288 42 286 78-1 35-132 57-292 50-159-7-281-40-280-76Z"/>
+                <circle class="ops-static" cx="36" cy="151" r="3"/><circle class="ops-static" cx="682" cy="138" r="3"/><circle class="ops-static" cx="40" cy="395" r="3"/><circle class="ops-static" cx="678" cy="369" r="3"/>
+                <g class="ops-signal ops-signal-main" data-orbit="#ops-long-orbit"><circle r="13" fill="#b484ff" opacity=".8" filter="url(#node-glow)"/><circle r="3.1" fill="#f0dcff"/></g>
+                <g class="ops-signal ops-signal-wide" data-orbit="#ops-wide-orbit"><circle r="10" fill="#9b75ff" opacity=".6" filter="url(#node-glow)"/><circle r="2.2" fill="#c59fff"/></g>
+              </svg>
+              <svg class="operations-shield" viewBox="0 0 240 264" focusable="false">
+                <defs>
+                  <linearGradient id="shield-face" x2="1" y2="1"><stop stop-color="#382855"/><stop offset=".48" stop-color="#191128"/><stop offset="1" stop-color="#090711"/></linearGradient>
+                  <linearGradient id="shield-bevel" x2=".86" y2="1"><stop stop-color="#f0e5ff"/><stop offset=".28" stop-color="#ac84ff"/><stop offset=".55" stop-color="#3d2a62"/><stop offset=".78" stop-color="#7450bb"/><stop offset="1" stop-color="#c8a7ff"/></linearGradient>
+                  <linearGradient id="shield-key" x2="1" y2="1"><stop stop-color="#f2eaff"/><stop offset="1" stop-color="#a974ed"/></linearGradient>
+                </defs>
+                <path d="M120 9 220 50v65c0 62-39 103-100 139-61-36-100-77-100-139V50Z" fill="#07060b" transform="translate(6 7)" opacity=".8"/>
+                <path d="M120 9 220 50v65c0 62-39 103-100 139-61-36-100-77-100-139V50Z" fill="url(#shield-face)" stroke="url(#shield-bevel)" stroke-width="2"/>
+                <path d="M120 20 208 57v58c0 54-31 92-88 127-57-35-88-73-88-127V57Z" fill="none" stroke="url(#shield-bevel)" stroke-width=".75" opacity=".55"/>
+                <path d="M120 20v222c-57-35-88-73-88-127V57Z" fill="#f7dfff" opacity=".026"/>
+                <path d="M120 64v136M65 125h110M81 88l78 74m0-74-78 74" fill="none" stroke="#9274b4" stroke-opacity=".21"/>
+                <circle cx="120" cy="125" r="47" fill="#9f69f7" fill-opacity=".055" stroke="#d8b4ff" stroke-opacity=".31"/>
+                <path d="M105 119v-10a15 15 0 0 1 30 0v10m-33 1h36a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5h-36a5 5 0 0 1-5-5v-22a5 5 0 0 1 5-5Zm18 12v8" fill="none" stroke="url(#shield-key)" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <div class="operations-console"><p>Security Operations</p><ul><li>Scope review</li><li>Evidence intake</li><li>Threat analysis</li><li>Reporting</li></ul><div class="console-bars"><i></i><i></i></div></div>
+            </div>
+            <div class="portrait-foreground">
+              <img class="operations-portrait" src="assets/jai-shree-portrait.webp" alt="Jai Shree in a black jacket" width="780" height="1040" fetchpriority="high" decoding="async">
+              <svg class="portrait-emblem" viewBox="0 0 48 55" aria-hidden="true" focusable="false"><path d="M24 3C18 8 11 10 4 12v14c0 12 8 20 20 26 12-6 20-14 20-26V12C37 10 30 8 24 3Z" fill="#1a1721" stroke="#b8adc4" stroke-width="1.3"/><path d="M24 6C18 10 12 12 7 14v12c0 10 6 16 17 22 11-6 17-12 17-22V14C35 12 30 10 24 6Z" fill="none" stroke="#8c8097" stroke-width=".55"/><image href="assets/monogram.svg" x="11" y="15" width="26" height="23"/></svg>
+            </div>
+          </div>
+          <figcaption class="operations-controls"><button data-motion-toggle class="icon-button motion-toggle" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion" hidden><svg class="icon"><use href="#icon-pause"/></svg></button><button data-fullscreen class="icon-button motion-toggle" type="button" aria-label="Enter full screen" title="Enter full screen" hidden><svg class="icon"><use href="#icon-expand"/></svg></button><span data-fullscreen-status class="sr-only" role="status"></span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap"><ul class="hero-metrics"><li><a href="#experience"><svg class="icon"><use href="#icon-shield"/></svg><span><strong>4 months</strong><small>VAPT internship, CyArt</small></span></a></li><li><a href="#projects"><svg class="icon"><use href="#icon-layers"/></svg><span><strong>11 projects</strong><small>Cybersecurity portfolio</small></span></a></li><li><a href="#achievements"><svg class="icon"><use href="#icon-team"/></svg><span><strong>PS-01 finalist</strong><small>Rajasthan Police Hackathon</small></span></a></li><li><a href="#education"><svg class="icon"><use href="#icon-graduation"/></svg><span><strong>75.08%</strong><small>MSc Computer Science</small></span></a></li></ul></div>
+    </section>
 
-function resetPointerEffects() {
-  scene.style.removeProperty("--core-x");
-  scene.style.removeProperty("--core-y");
-}
+    <section class="focus-band" id="skills" aria-labelledby="skills-title"><div class="wrap">
+      <h2 id="skills-title">My focus areas</h2>
+      <ul class="focus-links"><li><a href="#about"><svg class="icon"><use href="#icon-target"/></svg><span><strong>VAPT</strong><small>Security assessment</small></span></a></li><li><a href="#about"><svg class="icon"><use href="#icon-team"/></svg><span><strong>Red teaming</strong><small>Authorized assessment</small></span></a></li><li><a href="#about"><svg class="icon"><use href="#icon-chip"/></svg><span><strong>AI security</strong><small>Local LLM research</small></span></a></li><li><a href="#about"><svg class="icon"><use href="#icon-layers"/></svg><span><strong>Threat intelligence</strong><small>OSINT &amp; monitoring</small></span></a></li><li><a href="#about"><svg class="icon"><use href="#icon-shield"/></svg><span><strong>Security operations</strong><small>Analyst workflows</small></span></a></li></ul>
+    </div></section>
 
-addEventListener("scroll", queueScrollItems, { passive: true });
-addEventListener("resize", queueScrollItems);
-prefersReducedMotion.addEventListener("change", () => {
-  resetPointerEffects();
-  queueScrollItems();
-});
-pointerMode.addEventListener("change", resetPointerEffects);
-motion.addEventListener("click", () => {
-  resetPointerEffects();
-  queueScrollItems();
-});
-updateScrollItems();
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <h2 id="projects-title">Featured projects<span>.</span></h2>
+          <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+            <button type="button" data-filter="defense" aria-pressed="false">Defense</button>
+            <button type="button" data-filter="assessment" aria-pressed="false">Assessment</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button type="button" data-filter="applications" aria-pressed="false">Applications</button>
+          </div>
+        </div>
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
+        <div class="project-grid">
+          <article class="project-card" data-project="garuda" data-category="defense" data-promoted data-reveal>
+            <div class="project-visual project-image"><img src="assets/garuda-radar.webp" alt="Garuda Astra 2.0 campaign radar in the test workspace" width="1050" height="378" loading="lazy" decoding="async"></div>
+            <div class="project-copy"><p class="project-category">Defense &middot; Standalone module</p><h3>GARUDA ASTRA</h3>
+              <p>Cyber fraud investigations for suspicious messages, phishing links, and fraudulent sites or apps, with evidence intake, assisted analysis, and reporting.</p>
+              <ul class="tags project-tags" aria-label="Technology stack"><li>Python</li><li>FastAPI</li><li>Pydantic</li></ul>
+              <button class="detail-button magnetic" type="button" data-details hidden>View details</button>
+            </div>
+            <template>
+              <p>The bilingual workspace supports investigation triage and keeps evidence and reporting in the same case view. Screens are from the local test build.</p>
+              <div class="project-gallery" role="group" aria-label="Garuda Astra screenshots">
+                <figure><img src="assets/garuda-radar.webp" width="1050" height="378" alt="Campaign Radar tab with grouped findings and an evidence sidebar"><figcaption>Campaign Radar test workspace</figcaption></figure>
+                <figure hidden><img src="assets/garuda-reports.webp" width="1050" height="522" alt="Hindi-language Reports tab with summary and detailed export options"><figcaption>Bilingual reporting workspace</figcaption></figure>
+                <div class="gallery-controls"><button type="button" data-gallery-step="-1">Previous</button><span aria-live="polite">1 of 2</span><button type="button" data-gallery-step="1">Next</button></div>
+              </div>
+            </template>
+          </article>
+          <article class="project-card" data-project="bounty" data-category="assessment" data-promoted data-reveal>
+            <div class="project-copy"><p class="project-category">Assessment &middot; Release on hold</p><h3>HexBounty</h3>
+              <span class="project-alias">Bug Bounty Workbench</span>
+              <p>Collaborated on a local bug bounty workbench for authorized security assessment, scope review, evidence collection, reporting, and audit visibility.</p>
+              <ul class="tags project-tags" aria-label="Technology stack"><li>Go</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>Qwen</li><li>Ollama</li></ul>
+              <div class="project-actions"><button class="detail-button magnetic" type="button" data-details hidden>View details</button><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525062215473750016/">Release status</a></div>
+            </div>
+            <template><p>Public release is on hold while authorization and execution safeguards are strengthened.</p><div class="actions"><a class="button secondary" href="https://www.linkedin.com/feed/update/urn:li:activity:7523319690996338688/">Project overview</a><a class="button secondary" href="https://www.linkedin.com/feed/update/urn:li:activity:7525062215473750016/">Release status</a></div></template>
+          </article>
+          <article class="project-card" data-project="monitoring" data-category="defense" data-promoted data-reveal>
+            <div class="project-visual project-image"><img src="assets/darktrace-dashboard.webp" alt="The monitoring dashboard used by the CyArt team for source discovery and dark web monitoring" width="1250" height="642" loading="lazy" decoding="async"></div>
+            <div class="project-copy"><p class="project-category">Defense &middot; Threat intelligence research</p><h3>LLM Dark Web Monitoring</h3>
+              <p>Research on using large language models in defensive dark web monitoring and threat intelligence.</p>
+              <button class="detail-button magnetic" type="button" data-details hidden>View details</button>
+            </div>
+            <template><p>Related work includes reviewing threat intelligence sources and helping register, validate, and deduplicate them.</p><div class="project-gallery"><figure><img src="assets/darktrace-dashboard.webp" width="1250" height="642" alt="CyArt prototype with source inventory, crawl history, and monitoring events"><figcaption>CyArt source discovery and monitoring prototype</figcaption></figure></div></template>
+          </article>
+          <article class="project-card" data-project="sentinel" data-category="defense" data-reveal>
+            <div class="project-visual project-image"><img src="assets/sentinel-command.webp" alt="Hex Sentinel AI investigation command centre with synthetic cases" width="1100" height="764" loading="lazy" decoding="async"></div>
+            <div class="project-copy"><p class="project-category">Defense &middot; Hackathon prototype</p><h3>HEX SENTINEL AI</h3>
+              <p>An investigation desk for fraud triage, evidence provenance, and local AI assistance. Built for the 2026 Rajasthan Police Cyber Security Hackathon.</p>
+              <div class="project-actions"><button class="detail-button magnetic" type="button" data-details hidden>View details</button><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">Project update</a></div>
+            </div>
+            <template>
+              <p>Team Hex Security demonstrated the PS01 investigation workflow offline using fictional cases. The interface guide documents triage, case intake, and tracking where evidence came from.</p>
+              <div class="project-gallery" role="group" aria-label="Hex Sentinel AI screenshots">
+                <figure><img src="assets/sentinel-command.webp" width="1100" height="764" alt="Command centre with case intake trend, risk distribution, and evidence activity"><figcaption>Investigation command centre &middot; offline demonstration</figcaption></figure>
+                <figure hidden><img src="assets/sentinel-intake.webp" width="1100" height="764" alt="New investigation form with priority, provenance, and notes"><figcaption>Case intake &middot; offline demonstration</figcaption></figure>
+                <div class="gallery-controls"><button type="button" data-gallery-step="-1">Previous</button><span aria-live="polite">1 of 2</span><button type="button" data-gallery-step="1">Next</button></div>
+              </div>
+            </template>
+          </article>
+          <article class="project-card" data-project="veilwatch" data-category="applications" data-reveal>
+            <div class="project-copy"><p class="project-category">Applications &middot; Flutter prototype</p><h3>Veilwatch</h3><p>Prototyped a CCTV management interface with multi-camera layouts, recording playback, and demonstration alerts.</p><ul class="tags project-tags" aria-label="Technology stack"><li>Flutter</li></ul><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+          </article>
+          <article class="project-card" data-project="local-llm" data-category="ai" data-reveal>
+            <div class="project-copy"><p class="project-category">AI &middot; Private inference</p><h3>Local LLM Security</h3><p>Worked with Qwen and Ollama to run local inference for security workflows.</p><ul class="tags project-tags" aria-label="Technology stack"><li>Qwen</li><li>Ollama</li></ul><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+            <template><p>Explored how local models can support analysts while keeping inference data on the host.</p></template>
+          </article>
+          <article class="project-card" data-project="registry" data-category="defense" data-reveal>
+            <div class="project-copy"><p class="project-category">Defense &middot; Data engineering</p><h3>Threat Intelligence Source Registry</h3><p>Contributed to onboarding threat intelligence sources, CSV import, URL normalization, and duplicate handling.</p><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+          </article>
+          <article class="project-card" data-project="darktrace" data-category="defense" data-reveal>
+            <div class="project-visual project-image"><img src="assets/darktrace-dashboard.webp" alt="DarkTrace source inventory and monitoring dashboard from the CyArt project demonstration" width="1250" height="642" loading="lazy" decoding="async"></div>
+            <div class="project-copy"><p class="project-category">Defense &middot; CyArt team project</p><h3>DarkTrace</h3><p>Contributed database and SQL work during the CyArt internship.</p><ul class="tags project-tags" aria-label="Technology stack"><li>SQL</li></ul><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+            <template>
+              <p>In the team’s controlled local test, the monitoring prototype recorded a content change after saving a baseline fingerprint.</p>
+              <div class="project-gallery" role="group" aria-label="DarkTrace screenshots">
+                <figure><img src="assets/darktrace-dashboard.webp" width="1250" height="642" alt="CyArt monitoring dashboard with source inventory, recent checks, and an event timeline"><figcaption>Source discovery and monitoring prototype</figcaption></figure>
+                <figure hidden><img src="assets/darktrace-events.webp" width="1250" height="363" alt="Event timeline showing a baseline followed by a detected content change"><figcaption>Content change recorded in the controlled local test</figcaption></figure>
+                <div class="gallery-controls"><button type="button" data-gallery-step="-1">Previous</button><span aria-live="polite">1 of 2</span><button type="button" data-gallery-step="1">Next</button></div>
+              </div>
+            </template>
+          </article>
+          <article class="project-card" data-project="quiz" data-category="applications" data-reveal>
+            <div class="project-copy"><p class="project-category">Applications &middot; CyArt individual project</p><h3>Cybersecurity Quiz</h3><p>Built a web quiz for security awareness and knowledge checks.</p><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+          </article>
+          <article class="project-card" data-project="nexora" data-category="ai" data-reveal>
+            <div class="project-copy"><p class="project-category">AI &middot; Android prototype</p><h3>NexoraAI</h3><p>Prototyped an Android AI assistant with voice input.</p><ul class="tags project-tags" aria-label="Technology stack"><li>Jetpack Compose</li><li>Gemini</li></ul><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+          </article>
+          <article class="project-card" data-project="workbench" data-category="assessment" data-reveal>
+            <div class="project-copy"><p class="project-category">Assessment &middot; Desktop prototype</p><h3>NexoraAI Security Workbench</h3><p>Prototyped a desktop workspace with tool readiness checks and terminal activity visibility for authorized assessments.</p><button class="detail-button magnetic" type="button" data-details hidden>View details</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-instrument.addEventListener("pointermove", event => {
-  if (!motionEnabled() || !pointerMode.matches || event.pointerType === "touch") return;
-  const box = instrument.getBoundingClientRect();
-  scene.style.setProperty("--core-x", ((.5 - (event.clientY - box.top) / box.height) * 32) + "deg");
-  scene.style.setProperty("--core-y", (((event.clientX - box.left) / box.width - .5) * 38) + "deg");
-}, { passive: true });
-instrument.addEventListener("pointerleave", () => {
-  scene.style.removeProperty("--core-x");
-  scene.style.removeProperty("--core-y");
-});
+    <section class="section profile" id="about" aria-labelledby="about-title">
+      <div class="wrap profile-layout">
+        <div data-reveal>
+          <p class="eyebrow"><span></span> About me</p><h2 id="about-title">Security work grounded in evidence<span>.</span></h2>
+        </div>
+        <div class="profile-copy" data-reveal>
+          <p class="lead">I’m an MSc Computer Science graduate and co-founder of Hex Security. I build and contribute to tools for cyber-fraud investigations, threat intelligence, and authorized security assessments.</p>
+          <p>I completed a four-month VAPT internship with CyArt LLP from August to December 2026. My work covered web crawling, source discovery, CSV integration, source registry validation, authorization checks, and URL normalization.</p>
+        </div>
+      </div>
+      <div class="wrap focus-grid">
+        <article data-reveal><h3>Security assessment</h3><p>VAPT, web security testing, red teaming, authorization checks, and audit visibility.</p></article>
+        <article data-reveal><h3>Investigations &amp; intelligence</h3><p>Cyber-fraud investigation, threat intelligence, OSINT, digital forensics, and SOC fundamentals.</p></article>
+        <article data-reveal><h3>AI-assisted research</h3><p>Local LLM workflows that help analysts review sources and document evidence. Qwen, Ollama, and LLM security.</p></article>
+      </div>
+      <div class="wrap technical-focus" data-reveal><h3>Tools and technologies</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C++</li><li>PHP</li><li>HTML, CSS &amp; JavaScript</li><li>Android development</li><li>Linux</li><li>Windows</li><li>Networking</li><li>Git</li><li>Docker</li><li>Prompt engineering</li></ul></div>
+    </section>
 
+    <section class="section credentials" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal><div><p class="eyebrow"><span></span> Professional background</p><h2 id="experience-title">Experience &amp; education<span>.</span></h2></div></div>
+        <div class="credential-grid">
+          <div data-reveal><h3 class="column-title">Professional experience</h3><ol class="timeline professional-timeline">
+            <li><details open><summary><span>Co-founder, Hex Security</span><small>November 2026–Present</small></summary><p>Cybersecurity tooling and applied security research for investigation and analyst workflows.</p></details></li>
+            <li><details><summary><span>VAPT Internship, CyArt LLP</span><small>August–December 2026</small></summary><p>Completed a four-month remote internship. Work included source discovery, web crawling, CSV integration, source registry validation, authorization checks, URL normalization, and duplicate handling.</p></details></li>
+            <li><details><summary><span>Data Entry Operator (Contract)</span><small>July 2025–Present</small></summary><p>Data management, official documentation, and hardware support at National Seeds Corporation Ltd., Central State Farm.</p></details></li>
+            <li><details><summary><span>Apprentice</span><small>2024–2025</small></summary><p>National Seeds Corporation Ltd., Central State Farm.</p></details></li>
+            <li><details><summary><span>JSA / Computer Operator (Contract)</span><small>2022–2024</small></summary><p>Jawahar Navodaya Vidyalaya.</p></details></li>
+            <li><details><summary><span>Computer Operator</span><small>2021–2022</small></summary><p>Harsh Convent School.</p></details></li>
+            <li><details><summary><span>Computer Operator</span><small>2019–2021</small></summary><p>Madan Institute.</p></details></li>
+          </ol></div>
+          <div id="education" data-reveal><h3 class="column-title">Education</h3><ol class="timeline"><li><h4>MSc Computer Science</h4><p>Maharaja Ganga Singh University &middot; 2024–2026</p><p class="education-result">75.08% &middot; CGPA 7.96/10</p></li><li><h4>MA Political Science</h4><p>Maharaja Ganga Singh University &middot; 2019–2021</p></li><li><h4>BA</h4><p>Maharaja Ganga Singh University &middot; 2016–2019</p></li></ol>
+            <div id="certifications" class="credential-item"><h3 class="column-title">Certifications and training</h3><ul class="credentials-list"><li>Certified LLM Security Expert (CLLMSE) &middot; Red Team Leaders, July 2026</li><li>Ethical Hacking Essentials (EHE) &middot; EC-Council, July 2024</li><li>Ethical Hacker course completion &middot; Cisco Networking Academy, July 2024</li><li>Computer Operator and Programming Assistant (COPA) &middot; ITI, 2022</li><li>RS-CIT &middot; Vardhman Mahaveer Open University, 2018</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section crystal-feature" id="crystal" aria-labelledby="crystal-title">
+      <div class="wrap crystal-layout">
+        <div data-reveal><p class="eyebrow"><span></span> Interactive monogram</p><h2 id="crystal-title">The JS crystal<span>.</span></h2><p>The silver JS monogram sits inside a beveled black-glass mesh. Move your pointer across the crystal to change the perspective and reflected light.</p></div>
+        <figure class="hero-art" data-crystal aria-label="A black-glass diamond with a brushed silver JS monogram over dark volcanic rock">
+          <div class="crystal-stage" aria-hidden="true">
+            <img class="terrain" src="assets/terrain.webp" alt="" width="1260" height="840" loading="lazy" decoding="async">
+            <img class="crystal-poster" src="assets/crystal.webp" alt="" width="1260" height="840" loading="lazy" decoding="async">
+            <canvas class="crystal-canvas"></canvas>
+            <svg class="orbits" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <defs><radialGradient id="orbit-spark"><stop stop-color="#f0ddff"/><stop offset=".25" stop-color="#b780fc"/><stop offset="1" stop-color="#8b56e3" stop-opacity="0"/></radialGradient></defs>
+              <path id="crystal-long-orbit" class="orbit-track orbit-diagonal" d="M194 343c-18-45 80-125 223-174 143-49 274-52 292-7s-80 125-223 174c-143 49-274 52-292 7Z"/>
+              <path id="crystal-wide-orbit" class="orbit-track orbit-flat" d="M154 304c6-44 140-67 300-51 160 16 285 65 279 109-6 44-140 67-300 51-160-16-285-65-279-109Z"/>
+              <path class="network-trace" d="M98 231h51l26 26h48m435 196h46l35-34h56m-67-237h43l22 22h34"/>
+              <g class="orbit-node node-one" data-orbit="#crystal-long-orbit"><circle r="13" fill="url(#orbit-spark)"/><circle r="2" fill="#f2deff"/></g>
+              <g class="orbit-node node-two" data-orbit="#crystal-wide-orbit"><circle r="8" fill="url(#orbit-spark)"/><circle r="1.5" fill="#ccb0f2"/></g>
+              <g class="network-points"><circle cx="98" cy="231" r="2"/><circle cx="795" cy="419" r="2"/><circle cx="827" cy="204" r="2"/></g>
+            </svg>
+          </div>
+          <figcaption class="art-caption"><span>JS monogram <i></i> Interactive 3D</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
+    <section class="section achievements" id="achievements" aria-labelledby="achievements-title">
+      <div class="wrap profile-layout">
+        <div data-reveal><p class="eyebrow"><span></span> Achievements &amp; hackathons</p><h2 id="achievements-title">In the field<span>.</span></h2></div>
+        <article class="achievement-panel" data-reveal><p class="project-category">2026 &middot; PS-01 &middot; Team Hex Security</p><h3>Rajasthan Police Cyber Security Hackathon finalist</h3><p>Team Hex Security demonstrated the Hex Sentinel AI investigation desk in Jaipur.</p><div class="actions"><a class="button secondary magnetic" href="https://www.linkedin.com/feed/update/urn:li:activity:7534623919052554240/">Finalist announcement</a></div></article>
+      </div>
+    </section>
 
-// Render articulated, shaded models in their own small high-DPI canvases.
-function makeModel(kind) {
-  const host = document.querySelector(".patrol." + kind);
-  const canvas = document.createElement("canvas");
-  const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  canvas.width = canvas.height = Math.ceil(144 * scale);
-  host.append(canvas);
-  const p = canvas.getContext("2d");
-  if (!p) return () => {};
-  p.scale(canvas.width / 120, canvas.height / 120);
-  const chrome = ["#f2fbff","#8499ac","#2e4256","#a4b7c7","#344457"];
-  const graphite = ["#8395a4","#465566","#172232","#435266","#17212b"];
-  const armor = ["#ffac97","#cf4954","#6d283c","#bc5362","#492239"];
-  function finish(colors,x,y,w,h) {
-    const g = p.createLinearGradient(x,y,x+w*.6,y+h);
-    colors.forEach((c,i) => g.addColorStop(i/(colors.length-1),c));
-    p.fillStyle = g; p.fill(); p.strokeStyle="#142131";p.lineWidth=.9;p.stroke();
-  }
-  function plate(points,colors) {
-    p.beginPath();p.moveTo(...points[0]);points.slice(1).forEach(pt=>p.lineTo(...pt));p.closePath();
-    const xs=points.map(pt=>pt[0]),ys=points.map(pt=>pt[1]);
-    finish(colors,Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
-  }
-  function oval(x,y,rx,ry,colors){
-    p.beginPath();p.ellipse(x,y,rx,ry,0,0,Math.PI*2);finish(colors,x-rx,y-ry,rx*2,ry*2);
-  }
-  function bar(x,y,X,Y,width,color){
-    p.beginPath();p.moveTo(x,y);p.lineTo(X,Y);p.strokeStyle=color;p.lineWidth=width;p.lineCap="round";p.stroke();
-  }
-  function limb(x,y,len,angle,w,colors){
-    p.translate(x,y);p.rotate(angle);
-    plate([[-w*.5,0],[w*.45,1],[w*.62,len*.32],[w*.25,len],[-w*.32,len]],colors);
-    bar(-w*.22,4,-w*.13,len-3,1,"#d4e0e8");oval(0,len,3,3,graphite);
-  }
-  function leg(phase,back){
-    p.save();const angle=Math.sin(phase)*.48;
-    limb(back?51:58,65,18,angle,10,back?graphite:chrome);
-    limb(0,18,20,-.14-Math.max(0,Math.cos(phase))*.76,8,graphite);
-    plate([[-4,18],[3,18],[10,21],[9,24],[-5,24]],chrome);p.restore();
-  }
-  function arm(phase,back){
-    p.save();limb(back?49:59,38,15,-Math.sin(phase)*.47,8,back?graphite:armor);
-    limb(0,15,13,-.44,7,chrome);oval(1,15,3.5,4,graphite);p.restore();
-  }
-  function walker(t){
-    const phase=t*5.1;
-    p.translate(0,Math.cos(phase*2)*1.4);
-    leg(phase+Math.PI,true);arm(phase+Math.PI,true);
-    plate([[46,34],[56,30],[68,35],[65,48],[59,55],[47,51],[43,41]],chrome);
-    plate([[48,34],[57,32],[66,36],[61,43],[51,42]],armor);
-    for(let i=0;i<3;i++)bar(49,51+i*3,59,53+i*3,2.5,"#728896");
-    plate([[47,60],[59,59],[64,64],[59,70],[49,68]],graphite);
-    leg(phase,false);arm(phase,false);
-    p.save();p.translate(57,30);p.rotate(.08*Math.sin(t*1.8));
-    plate([[-8,-12],[-2,-16],[7,-14],[11,-8],[10,-1],[4,2],[-5,-1],[-9,-6]],chrome);
-    plate([[-4,-10],[10,-10],[11,-6],[1,-4],[-5,-6]],graphite);
-    bar(1,-7,9,-8,2,"#66f5ff");oval(-6,-6,2.3,3,graphite);p.restore();
-  }
-  function drone(t){
-    p.translate(0,Math.sin(t*2.7)*2);
-    for(const [x,y] of [[26,43],[91,41],[16,57],[101,56]]){
-      bar(58,55,x,y+3,5,"#394c62");bar(58,53,x,y,1.3,"#c0d6e5");
-      oval(x,y,5,5,chrome);
-      p.fillStyle="rgba(120,223,255,.20)";p.beginPath();p.ellipse(x,y-4,17,3,0,0,Math.PI*2);p.fill();
-      const blade=Math.cos(t*21+x);bar(x-blade*15,y-4,x+blade*15,y-4.8,1.7,"#b6d5e5");
-    }
-    plate([[36,51],[47,40],[69,39],[82,49],[77,60],[61,66],[44,61]],chrome);
-    plate([[42,50],[51,42],[66,41],[72,46],[62,51]],armor);
-    for(let j=0;j<3;j++)bar(67+j*3,53,69+j*3,50,1.4,"#152637");
-    for(const x of [44,72]){bar(x,61,x-4,73,2.8,"#a3b4c2");bar(x-8,74,x,74,2.4,"#344353");}
-    p.save();p.translate(55,64);p.rotate(.22*Math.sin(t*1.7));oval(0,0,8,6,graphite);oval(-2,1,4,3,chrome);oval(-2,1,2.5,2.3,["#efffff","#5affff","#1787b0"]);p.restore();
-  }
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap profile-layout">
+        <div class="contact-copy" data-reveal><p class="eyebrow"><span></span> Contact</p><h2 id="contact-title">Get in touch<span>.</span></h2><p>Connect with me about cybersecurity consulting, research, or professional collaboration.</p><div class="contact-links" aria-label="Professional profiles"><a class="magnetic" href="https://www.linkedin.com/in/jaishree123/"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg><span><strong>LinkedIn</strong><small>Professional profile</small></span></a><a class="magnetic" href="https://github.com/jaishree-1"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span><strong>GitHub</strong><small>Code and projects</small></span></a></div></div>
+        <div class="achievement-panel resume-panel" id="resume" data-reveal><h3>Résumé</h3><p>Professional experience, selected security projects, education, and credentials.</p><div class="actions"><a class="button secondary magnetic" href="assets/jai-shree-public-resume.pdf" download="Jai_Shree_Cybersecurity_Resume.pdf">Download Résumé</a></div></div>
+      </div>
+    </section>
+  </main>
 
-  function rover(t){
-    for (const x of [33,55,79]) {
-      oval(x,74,10,10,graphite);oval(x,74,6,6,chrome);
-      for(let i=0;i<3;i++){const a=t*3+i*2.094;bar(x,74,x+5*Math.cos(a),74+5*Math.sin(a),1.7,"#2c3a49");}
-    }
-    plate([[19,65],[29,51],[70,47],[92,57],[87,67],[31,70]],chrome);
-    plate([[32,56],[76,53],[85,58],[69,63],[28,64]],graphite);
-    bar(57,51,57,38,4,"#a5b5c1");p.save();p.translate(57,37);p.rotate(.18*Math.sin(t*1.8));
-    oval(0,0,12,7,chrome);oval(6,-1,4,4,graphite);bar(5,-2,8,-2,2,"#83dcdf");p.restore();
-  }
-  function satellite(t){
-    p.translate(60,60);p.rotate(-.28+.09*Math.sin(t));
-    bar(-48,0,48,0,4,"#a4afbb");
-    for(const x of [-52,15]){
-      plate([[x,-13],[x+37,-13],[x+37,13],[x,13]],["#8caab9","#2c4f73","#182a4d"]);
-      for(let j=1;j<6;j++)bar(x+j*6,-12,x+j*6,12,.7,"#95adc2");
-      for(const y of [-6,0,6])bar(x+1,y,x+36,y,.7,"#7894ad");
-    }
-    plate([[-12,-13],[2,-19],[14,-11],[13,10],[2,16],[-12,9]],["#e5d4a8","#97805e","#534b45","#b0a183"]);
-    oval(3,11,6,4,graphite);bar(0,-16,0,-24,3,"#acbbc6");
-    p.save();p.translate(0,-28);p.rotate(.24*Math.sin(t*.9));
-    p.beginPath();p.moveTo(-14,-2);p.quadraticCurveTo(-1,18,14,-2);p.closePath();finish(chrome,-14,-2,28,12);
-    bar(0,2,3,-8,1.4,"#ccd6de");oval(3,-8,2,2,chrome);p.restore();
-  }
-  function scout(t){
-    for(const x of [29,90]){
-      bar(58,55,x,55,4,"#657b8a");oval(x,55,17,8,graphite);oval(x,54,13,4,chrome);
-      const d=Math.sin(t*20+x)*12;bar(x-d,54,x+d,53,1.8,"#718a96");
-    }
-    plate([[38,58],[60,43],[80,55],[65,63],[48,64]],chrome);
-    oval(57,59,8,5,graphite);bar(53,59,59,59,2,"#ffcb83");
-  }
-  const paint={walker,drone,rover,scout,satellite}[kind];
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#home" aria-label="Jai Shree, back to top"><span class="brand-mark"><img src="assets/monogram.svg" alt="" width="64" height="56"></span><span class="brand-label">Jai Shree<small>Cybersecurity portfolio</small></span></a><small>Cybersecurity Consultant · Rajasthan, India</small><a class="top-link" href="#home">Back to top</a></div></footer>
 
-  return time=>{p.clearRect(0,0,120,120);p.save();paint(time);p.restore();};
-}
-
-const clampValue=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-const pilots=[
-  ["walker",.12,.96],["drone",.79,.17],["rover",.83,.92],
-  ["scout",.12,.34],["satellite",.49,.16]
-].map(([kind,ax,ay],index)=>{
-  const render=makeModel(kind), host=document.querySelector(".patrol."+kind);
-  return {kind,host,render,ax,ay,x:0,y:0,vx:0,vy:0,size:0,phase:index*2.3,held:null,active:0,ready:false};
-});
-function bounds(p){return [Math.max(0,innerWidth-p.size),Math.max(0,innerHeight-p.size)];}
-function resizePatrol(){
-  for(const p of pilots){
-    p.size=p.host.offsetWidth;const [w,h]=bounds(p);
-    p.x=p.ax*w;p.y=p.ay*h;p.ready=true;
-  }
-}
-const mouse={x:-9999,y:-9999};
-
-const stage=document.querySelector(".fx-stage");
-const pulses=[];
-let nextEncounter=0;
-
-function burst(type,x,y,angle=0){
-  const fx=document.createElement("i");
-  fx.className=type;fx.style.left=x+"px";fx.style.top=y+"px";fx.style.rotate=angle+"rad";
-  fx.addEventListener("animationend",()=>fx.remove(),{once:true});
-  stage.prepend(fx);
-}
-
-function launchPulse(source,target,now,counter=false){
-  const bolt=document.createElement("i");
-  bolt.className="energy-bolt";
-  const sx=source.x+source.size/2,sy=source.y+source.size/2;
-  const dx=target.x+target.size/2-sx,dy=target.y+target.size/2-sy;
-  const angle=Math.atan2(dy,dx);
-  const x=sx+Math.cos(angle)*source.size*.23,y=sy+Math.sin(angle)*source.size*.23;
-  burst("muzzle",x,y,angle);
-  stage.prepend(bolt);
-  pulses.push({bolt,source,target,counter,start:now,x,y});
-}
-
-function relocate(p,now){
-  const [w,h]=bounds(p);
-  const radius=Math.min(250,Math.max(w,h)*.38);
-  let bestDistance=-1;
-  for(let i=0;i<12;i++){
-    const ax=.03+Math.random()*.94,ay=.04+Math.random()*.92;
-    const dist=Math.min(Math.hypot(ax*w-p.x,ay*h-p.y),Math.hypot(ax*w+p.size/2-mouse.x,ay*h+p.size/2-mouse.y));
-    if(dist>bestDistance){p.ax=ax;p.ay=ay;bestDistance=dist;}
-    if(dist>=radius)break;
-  }
-  const travel=Math.hypot(p.ax*w-p.x,p.ay*h-p.y);
-  p.fleeUntil=now+1000+travel/70*1000;p.active=p.fleeUntil;p.rest=0;
-}
-
-function advancePulses(now){
-  for(let i=pulses.length-1;i>=0;i--){
-    const shot=pulses[i],target=shot.target;
-    const dx=target.x+target.size*.5-shot.x,dy=target.y+target.size*.5-shot.y;
-    const progress=Math.min(1,(now-shot.start)/360);
-    const x=shot.x+dx*progress,y=shot.y+dy*progress;
-    shot.bolt.style.transform="translate("+ (x-30)+"px,"+(y-1.5)+"px) rotate("+Math.atan2(dy,dx)+"rad)";
-    if(progress<1)continue;
-    shot.bolt.remove();pulses.splice(i,1);
-    burst("impact",x,y);
-    target.host.classList.add("shielded");target.shieldUntil=now+420;
-    if(!shot.counter && target.held===null){
-      launchPulse(target,shot.source,now,true);
-      target.active=now+650;
-    }
-    if(!shot.counter && shot.source.held===null)relocate(shot.source,now);
-  }
-}
-
-function encounter(e){
-  if(e.pointerType==="touch"||e.buttons||document.hidden||!motionEnabled()||dialog.open)return;
-  const now=performance.now();
-  if(now<nextEncounter||pilots.some(p=>p.held!==null))return;
-  const dist=p=>Math.hypot(mouse.x-p.x-p.size/2,mouse.y-p.y-p.size/2);
-  const source=pilots.filter(p=>dist(p)<p.size*.85 && !(p.rest>now)).sort((a,b)=>dist(a)-dist(b))[0];
-  if(!source)return;
-  const targets=pilots.filter(p=>p!==source);
-  const gap=p=>Math.hypot(source.x-p.x,source.y-p.y);
-  targets.sort((a,b)=>gap(a)-gap(b));
-  nextEncounter=now+1550;
-  launchPulse(source,targets[0],now);
-  source.active=now+750;
-}
-
-function bumpAlongDrag(p,oldX,oldY,now){
-  const sx=oldX+p.size/2,sy=oldY+p.size/2;
-  const dx=p.x-oldX,dy=p.y-oldY,length2=dx*dx+dy*dy;
-  if(!length2)return;
-  for(const q of pilots){
-    if(q===p||q.held!==null||q.bumpUntil>now)continue;
-    const cx=q.x+q.size/2,cy=q.y+q.size/2;
-    const t=clampValue(((cx-sx)*dx+(cy-sy)*dy)/length2,0,1);
-    const x=sx+dx*t,y=sy+dy*t;
-    if(Math.hypot(cx-x,cy-y)>(p.size+q.size)*.23)continue;
-    const len=Math.sqrt(length2),nx=dx/len,ny=dy/len;
-    const [w,h]=bounds(q);
-    q.ax=clampValue(q.x+nx*q.size,0,w)/(w||1);
-    q.ay=clampValue(q.y+ny*q.size,0,h)/(h||1);
-    q.vx=nx*225;q.vy=ny*225;q.bumpUntil=now+550;q.rest=now+950;
-    burst("impact",(x+cx)/2,(y+cy)/2);
-  }
-}
-
-for(const p of pilots){
-  const canvas=p.host.querySelector("canvas");
-  if(!canvas)continue;
-  canvas.addEventListener("pointerenter",()=>{p.active=performance.now()+900;});
-  canvas.addEventListener("pointerdown",e=>{
-    if(p.held!==null||e.button!==0)return;
-    e.preventDefault();p.held=e.pointerId;p.dx=e.clientX-p.x;p.dy=e.clientY-p.y;
-    p.fleeUntil=0;p.vx=p.vy=0;canvas.setPointerCapture(e.pointerId);p.host.classList.add("held");
-  });
-  canvas.addEventListener("pointermove",e=>{
-    if(e.pointerId!==p.held)return;
-    const [w,h]=bounds(p);
-    const oldX=p.x,oldY=p.y;
-    p.x=clampValue(e.clientX-p.dx,0,w);p.y=clampValue(e.clientY-p.dy,0,h);
-    bumpAlongDrag(p,oldX,oldY,performance.now());
-    p.ax=p.x/(w||1);p.ay=p.y/(h||1);
-    p.host.style.transform="translate3d("+p.x+"px,"+p.y+"px,0)";
-  });
-  function release(e){
-    if(e.pointerId!==p.held)return;
-    p.held=null;p.host.classList.remove("held");p.active=performance.now()+600;p.rest=performance.now()+1600;
-  }
-  for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,release);
-}
-addEventListener("pointermove",e=>{if(e.pointerType!=="touch"){mouse.x=e.clientX;mouse.y=e.clientY;encounter(e);}},{passive:true});
-document.addEventListener("pointerout",e=>{if(!e.relatedTarget)mouse.x=mouse.y=-9999;});
-function steer(p,t,dt,now){
-  const [w,h]=bounds(p),ground=p.kind==="walker"||p.kind==="rover";
-  const angle=t*.24+p.phase;
-  const drift=p.rest>now?0:1;
-  let tx=p.ax*w+Math.sin(angle)*Math.min(w*.18,115)*drift;
-  let ty=p.ay*h+(ground?0:Math.sin(angle*1.8)*19*drift);
-  const dx=p.x+p.size*.5-mouse.x,dy=p.y+p.size*.52-mouse.y;
-  const distance=Math.hypot(dx,dy);
-  const radius=p.size*.95;
-  if(distance<radius && drift && p.held===null){
-    const kick=(1-distance/radius)*130;
-    tx+=kick*(Math.abs(dx)<1?1:dx/(distance||1));
-    ty+=kick*(Math.abs(dy)<1?-1:dy/(distance||1));
-    p.active=now+350;
-  }
-  const spring=p.fleeUntil>now?5:10;
-  p.vx+=(clampValue(tx,0,w)-p.x)*spring*dt;
-  p.vy+=(clampValue(ty,0,h)-p.y)*spring*dt;
-  const damping=Math.exp(-4.7*dt);p.vx*=damping;p.vy*=damping;
-  if(p.fleeUntil>now && !(p.bumpUntil>now)){
-    const factor=Math.min(1,70/(Math.hypot(p.vx,p.vy)||1));p.vx*=factor;p.vy*=factor;
-  }
-  p.x=clampValue(p.x+p.vx*dt,0,w);p.y=clampValue(p.y+p.vy*dt,0,h);
-}
-let modelFrame=0,lastPaint=-100;
-function animateModels(now){
-  if(now-lastPaint>=1000/36){
-    const dt=Math.min(.05,(now-lastPaint)/1000);lastPaint=now;
-    advancePulses(now);
-    for(const p of pilots){
-      if(p.shieldUntil && now>=p.shieldUntil){p.host.classList.remove("shielded");p.shieldUntil=0;}
-      if(p.held===null)steer(p,now/1000,dt,now);
-      const angle=p.held!==null?-9:p.kind==="walker"?0:clampValue(p.vx*.12,-13,13);
-      p.host.style.transform="translate3d("+p.x.toFixed(2)+"px,"+p.y.toFixed(2)+"px,0) rotate("+angle+"deg)";
-      p.clock=(p.clock||p.phase)+dt*(p.held!==null?1.8:p.active>now?1.6:1);
-      p.render(p.clock);
-    }
-  }
-  modelFrame=requestAnimationFrame(animateModels);
-}
-function syncModels(){
-  cancelAnimationFrame(modelFrame);
-  stage.querySelectorAll(".impact,.muzzle").forEach(fx=>fx.remove());
-  for(const shot of pulses.splice(0))shot.bolt.remove();
-  for(const p of pilots)p.host.classList.remove("shielded");
-  if(!document.hidden && motionEnabled()){resizePatrol();modelFrame=requestAnimationFrame(animateModels);}
-}
-addEventListener("resize",resizePatrol);
-document.addEventListener("visibilitychange",syncModels);
-prefersReducedMotion.addEventListener("change",syncModels);
-motion.addEventListener("click",syncModels);
-syncModels();
-
-for(const el of document.querySelectorAll("a,button,.name-line,h2,h3,p,li,strong,small,.card,.instrument,.rings,.mark,.mono,footer span,.patrol canvas")){
-  el.dataset.hoverGlitch = el.matches("button,.cta,.card,.instrument,.rings,.mark,.patrol canvas") ? "surface" : "text";
-}
-</script>
+  <dialog class="project-dialog" aria-labelledby="detail-title" aria-describedby="detail-description">
+    <form method="dialog"><button class="icon-button dialog-close" aria-label="Close project details" autofocus><svg class="icon"><use href="#icon-close"/></svg></button></form>
+    <div class="dialog-content">
+      <p class="project-category" id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-description"></p>
+      <div class="dialog-stack"></div>
+      <div class="dialog-extras"></div>
+    </div>
+  </dialog>
+  <dialog class="quick-dialog" aria-labelledby="quick-title">
+    <form method="dialog"><button class="icon-button dialog-close" aria-label="Close section menu"><svg class="icon"><use href="#icon-close"/></svg></button></form>
+    <div class="dialog-content"><h2 id="quick-title">Jump to a section</h2><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#crystal">JS crystal</a></li><li><a href="#resume">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </dialog>
+  <div class="cursor" aria-hidden="true"></div>
 </body>
 </html>

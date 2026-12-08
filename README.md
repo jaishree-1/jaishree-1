@@ -71,3 +71,15 @@ Worked with Qwen and Ollama to run model inference locally for security applicat
 - **RS-CIT**, Vardhman Mahaveer Open University · 2018
 
 [Connect with me on LinkedIn](https://www.linkedin.com/in/jaishree123/)
+
+## Portfolio maintenance
+
+GitHub Pages serves the root of `main` at [the portfolio URL](https://jaishree-1.github.io/jaishree-1/). Update the content in `index.html`, visual styles in `styles.css` and `royal.css`, and interactions in `scripts/`. Verify changes on a branch, then merge into `main` to deploy. Keep the existing Pages branch, root folder, and repository name to preserve the URL.
+
+The site is static and has no package installation or build step. To preview it, use a clean checkout and run `python -m http.server 8723 --bind 127.0.0.1` from its root. Open `http://127.0.0.1:8723/`. Keep private documents and review exports outside the public site.
+
+The portrait was edited from Jai Shree’s original photograph using a black jacket, separated background, and subtle lavender rim light. Its layout follows the supplied purple reference. The separate JS crystal uses the existing WebGL mesh and photographic fallback. Motion pauses outside each scene and honors the operating system’s reduced-motion setting. The hero also has a manual pause control. Ctrl+K or Command+K opens the section menu.
+
+Garuda Astra screenshots are from its test workspace. Hex Sentinel AI screenshots are from its offline interface guide and use synthetic cases. DarkTrace and the related monitoring prototype use original screenshots from the CyArt team presentation. Other project descriptions and links are preserved from the existing site and repository README.
+
+The local scripts use [GSAP 3.13.0 and MotionPathPlugin](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/) under the [GSAP Standard License](https://gsap.com/community/standard-license/). The map is derived from [Natural Earth data distributed by World Atlas](https://github.com/topojson/world-atlas). Font licenses are in `assets/fonts/`.
